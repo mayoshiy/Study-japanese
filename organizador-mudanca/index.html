@@ -5,35 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Minha Mudança</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Federo&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: clean paper journal — quiet, warm, a little handmade.
-   IDEA: a travel journal for leaving Japan: cream pages, ruled lines, typewriter labels, ink drawings.
-   PICTURE: a line-drawn Mt Fuji with a pink sun on the week page; the week as soft coloured blocks.
-   COLOUR and TYPE: cream #f4efe6, brown ink #3a2a20, pink #d6457e, ink blue #2f56a3, sage, mustard; Cormorant + Courier Prime + Inter.
-   LAYOUT: one tab at a time, bottom tab bar (Semana, Cancelar, Vender, Comprar, Organizar). */
-:root{color-scheme:light;--bg:#f4efe6;--pap:#fbf8f2;--ink:#3a2a20;--mut:#8a7a6c;--line:#e2d8ca;--pink:#d6457e;--blue:#2f56a3;--sage:#5f7f4c;--mus:#e2b93b}
+/* VOICE: calm and lovely — an Art Nouveau almanac that keeps the move in order.
+   IDEA: a Mucha-style poster page: parchment, arched frames, whiplash vines, flowers circling a halo.
+   PICTURE: Mt Fuji inside an arch, a gold halo behind it, cyclamen and leaves curling up the sides.
+   COLOUR and TYPE: parchment #f3e8d4, sepia ink, sage, cyclamen pink, lilac, ochre, teal leaf; Federo + Cormorant + Inter.
+   LAYOUT: one tab at a time, bottom tab bar; vine flourishes divide sections. */
+:root{color-scheme:light;--bg:#f3e8d4;--pap:#fbf5e9;--ink:#4a3a2b;--mut:#8b7862;--line:#e4d6bd;--line2:#cdb48a;--pink:#c25a7c;--blue:#7d68a8;--sage:#6e8f5a;--mus:#c99a3b;--teal:#4f7f78}
+body{background-image:radial-gradient(#e9dcc3 1px,transparent 1px);background-size:22px 22px}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
 h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0;line-height:1.05}
-.mono{font-family:"Courier Prime",ui-monospace,monospace}
+.mono{font-family:Federo,Georgia,serif}
 button,input,select{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--pink);outline-offset:2px}
 .wrap{max-width:1180px;margin:0 auto;padding:18px max(4vw,14px)}
-.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.brand{font-family:"Cormorant Garamond",serif;font-size:26px;font-style:italic;margin-right:auto}
-.chip{font-family:"Courier Prime",monospace;font-size:13px;border:1px solid var(--ink);border-radius:999px;padding:0 12px;min-height:36px;background:transparent;white-space:nowrap}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.brand{font-family:Federo,serif;font-size:clamp(19px,5vw,24px);white-space:nowrap;margin-right:auto;color:var(--teal)}
+.chip{font-family:Federo,Georgia,serif;font-size:13px;border:1px solid var(--ink);border-radius:999px;padding:0 12px;min-height:36px;background:transparent;white-space:nowrap}
 .chip b{color:var(--pink)}
 .plus{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--pap);font-size:24px;line-height:1}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;gap:12px;border-bottom:1px solid var(--ink);padding-bottom:12px;margin-bottom:18px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;gap:12px;padding-bottom:0;margin-bottom:4px}
 .hero h1{font-size:clamp(40px,7vw,64px)}
 .hero .mono{font-size:13px;color:var(--mut);margin-top:6px}
-.hero svg{width:100%;height:auto;max-height:170px}
+.hero svg{width:100%;height:auto;max-height:210px}
 .lead{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;margin-top:6px}
-.lead mark{background:linear-gradient(transparent 55%,#f3d977 55%);color:inherit}
+.lead mark{background:linear-gradient(transparent 55%,#f2d6df 55%);color:inherit}
+.hero h1,.lhead h1{font-family:Federo,serif;font-weight:400;color:var(--teal);letter-spacing:.01em}
+.orn{display:block;width:min(520px,100%);height:34px;margin:2px auto 16px}
 .cg{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:20px}
-.panel{background:var(--pap);border:1px solid var(--line);border-radius:18px;padding:14px}
+.panel,.sheetp{position:relative;background:var(--pap);border:1px solid var(--line2);border-radius:20px;padding:16px}
+.panel::before,.sheetp::before{content:"";position:absolute;inset:5px;border:1px solid var(--line);border-radius:15px;pointer-events:none}
 .side{display:flex;flex-direction:column;gap:14px}
 .ph{display:flex;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap}
 .ph h2{font-size:28px;margin-right:auto}
@@ -43,17 +47,17 @@ button{cursor:pointer}
 .seg button{border:0;background:transparent;min-height:34px;padding:0 14px;font-size:14px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--pap)}
 .strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:10px}
-.strip button{border:0;background:transparent;border-radius:14px;min-height:54px;font-family:"Courier Prime",monospace;font-size:12px;color:var(--mut);line-height:1.2;padding:4px 0}
+.strip button{border:0;background:transparent;border-radius:14px;min-height:54px;font-family:Federo,Georgia,serif;font-size:12px;color:var(--mut);line-height:1.2;padding:4px 0}
 .strip button b{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--ink)}
 .strip button.s{background:var(--ink);color:#d9cbbb}.strip button.s b{color:var(--pap)}
 .strip button.t b{color:var(--pink)}
 .scroll{overflow-x:auto}
 .cal{display:grid;grid-template-columns:46px repeat(var(--n),minmax(0,1fr));min-width:calc(46px + var(--n)*var(--cw))}
-.hours div{height:50px;font-family:"Courier Prime",monospace;font-size:11px;color:var(--mut);transform:translateY(-7px);padding-right:6px;text-align:right}
+.hours div{height:50px;font-family:Federo,Georgia,serif;font-size:11px;color:var(--mut);transform:translateY(-7px);padding-right:6px;text-align:right}
 .col{position:relative;border-left:1px solid var(--line);background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 50px);cursor:copy}
 .col.t{background-color:#f6efe2}
 .ev{position:absolute;border:0;border-left:3px solid var(--c);border-radius:8px;background:var(--f);color:var(--ink);text-align:left;padding:4px 6px;font-size:12px;line-height:1.25;overflow:hidden;font-weight:600;cursor:pointer}
-.ev small{display:block;font:400 11px "Courier Prime",monospace;color:var(--mut);white-space:nowrap}
+.ev small{display:block;font:400 11px Federo,Georgia,serif;color:var(--mut);white-space:nowrap}
 .ev.dn{opacity:.5;text-decoration:line-through}
 .now{position:absolute;left:0;right:0;height:1.5px;background:var(--pink);z-index:2;pointer-events:none}
 .now::before{content:"";position:absolute;left:-4px;top:-3.5px;width:8px;height:8px;border-radius:50%;background:var(--pink)}
@@ -62,43 +66,43 @@ button{cursor:pointer}
 .mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .mh b{font-family:"Cormorant Garamond",serif;font-size:21px}
 .mini{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:2px}
-.mini span{font-family:"Courier Prime",monospace;font-size:11px;color:var(--mut);padding:4px 0}
+.mini span{font-family:Federo,Georgia,serif;font-size:11px;color:var(--mut);padding:4px 0}
 .mini button{border:0;background:transparent;height:34px;border-radius:50%;font-size:13px;position:relative;padding:0}
 .mini button.o{color:#c4b7a8}.mini button.t{box-shadow:inset 0 0 0 1px var(--pink);color:var(--pink)}
 .mini button.s{background:var(--ink);color:var(--pap)}
 .mini button.d::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--pink)}
 .side h3{font-size:22px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.side h3 small{font:400 12px "Courier Prime",monospace;color:var(--mut)}
+.side h3 small{font:400 12px Federo,Georgia,serif;color:var(--mut)}
 .br{display:grid;grid-template-columns:7em minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:13px;margin:6px 0}
 .br .bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden}.br .bar i{display:block;height:100%}
-.br em{font:400 12px "Courier Prime",monospace;text-align:right;color:var(--mut);white-space:nowrap}
+.br em{font:400 12px Federo,Georgia,serif;text-align:right;color:var(--mut);white-space:nowrap}
 .muted{color:var(--mut);font-size:13px}
 .rows{list-style:none;margin:0;padding:0}
 .rows li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);min-height:50px}
 .rows li:first-child{border-top:0}
-.ck{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;padding:0;font-size:13px;color:var(--pap)}
+.ck{flex:none;width:24px;height:24px;border-radius:50% 50% 50% 4px;border:1.5px solid var(--sage);background:transparent;padding:0;font-size:13px;color:var(--pap)}
 .done .ck{background:var(--sage);border-color:var(--sage)}
 .done .tt{text-decoration:line-through;color:var(--mut)}
 .tt{flex:1;overflow-wrap:anywhere}
-.tt small{display:block;font:400 12px "Courier Prime",monospace;color:var(--mut)}
+.tt small{display:block;font:400 12px Federo,Georgia,serif;color:var(--mut)}
 .tt small.late{color:var(--pink)}
 .tt small.nt{font:400 13px/1.4 Inter,sans-serif;color:var(--mut);margin-top:2px}
-.sm{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;font:400 12px "Courier Prime",monospace;padding:0 10px;min-height:32px;color:var(--ink)}
+.sm{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;font:400 12px Federo,Georgia,serif;padding:0 10px;min-height:32px;color:var(--ink)}
 .x{flex:none;width:34px;height:34px;border:0;background:transparent;color:var(--mut);font-size:20px;border-radius:8px}
-.price{white-space:nowrap;font-family:"Courier Prime",monospace;font-weight:700}
+.price{white-space:nowrap;font-family:Federo,Georgia,serif;font-weight:700}
 .lp{max-width:760px;margin:0 auto}
-.lhead{display:flex;align-items:flex-end;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:12px;margin-bottom:16px}
+.lhead{display:flex;align-items:flex-end;gap:16px;padding-bottom:0;margin-bottom:0}
 .lhead h1{font-size:clamp(44px,9vw,72px)}
 .lhead>div{margin-right:auto}
-.lhead .ic{width:84px;height:84px;flex:none}
-.lmeta{font-family:"Courier Prime",monospace;font-size:13px;color:var(--mut);margin:-6px 0 14px;display:flex;align-items:center;gap:10px}
+.lhead .ic{width:92px;height:104px;flex:none;padding:22px 18px 14px;background:var(--pap);border:1px solid var(--line2);border-radius:46px 46px 10px 10px;box-shadow:inset 0 0 0 4px var(--pap),inset 0 0 0 5px var(--line)}
+.lmeta{font-family:Federo,Georgia,serif;font-size:13px;color:var(--mut);margin:-6px 0 14px;display:flex;align-items:center;gap:10px}
 .lmeta .bar{flex:1;height:6px;background:var(--line);border-radius:4px;overflow:hidden}.lmeta .bar i{display:block;height:100%;background:var(--acc)}
 .tabs{display:flex;gap:4px;overflow-x:auto;margin-bottom:-1px;position:relative;z-index:1}
-.tabs button{flex:none;border:1px solid var(--line);border-bottom:0;background:#efe7da;border-radius:12px 12px 0 0;min-height:40px;padding:0 14px;font:400 13px "Courier Prime",monospace}
+.tabs button{flex:none;border:1px solid var(--line);border-bottom:0;background:#efe7da;border-radius:12px 12px 0 0;min-height:40px;padding:0 14px;font:400 13px Federo,Georgia,serif}
 .tabs button[aria-selected=true]{background:var(--pap);font-weight:700}
-.sheetp{background:var(--pap);border:1px solid var(--line);border-radius:0 16px 16px 16px;padding:6px 16px 14px}
+.sheetp{border-radius:0 20px 20px 20px;padding:6px 18px 16px}
 .grp{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;margin:16px 0 2px;display:flex;justify-content:space-between;align-items:baseline}
-.grp small{font:400 12px "Courier Prime",monospace;color:var(--mut)}
+.grp small{font:400 12px Federo,Georgia,serif;color:var(--mut)}
 form.add{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;border-bottom:1px dashed var(--line)}
 form.add input,form.add select{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;min-height:44px}
 form.add #t{flex:1 1 240px}
@@ -106,9 +110,9 @@ form.add #t{flex:1 1 240px}
 .empty{padding:24px 10px;text-align:center;color:var(--mut);font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px}
 .tot{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--ink);margin-top:10px}
 .note{font-size:13px;color:var(--mut);margin-top:12px}
-nav.bot{position:fixed;left:0;right:0;bottom:0;background:var(--pap);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+nav.bot{position:fixed;left:0;right:0;bottom:0;background:var(--pap);border-top:3px double var(--line2);display:flex;justify-content:center;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
 nav.bot div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(640px,100%)}
-nav.bot button{border:0;background:transparent;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:400 12px "Courier Prime",monospace;color:var(--ink);position:relative}
+nav.bot button{border:0;background:transparent;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:400 12px Federo,Georgia,serif;color:var(--ink);position:relative}
 nav.bot svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 nav.bot button[aria-current=page]{color:var(--pink);font-weight:700}
 nav.bot button[aria-current=page]::after{content:"";position:absolute;bottom:6px;width:4px;height:4px;border-radius:50%;background:var(--pink)}
@@ -117,14 +121,14 @@ nav.bot em{position:absolute;top:8px;left:calc(50% + 8px);font:700 10px Inter,sa
 .ov.on{display:flex}
 .sheet{background:var(--pap);border-radius:22px;padding:18px;width:min(440px,100%);max-height:92vh;overflow:auto;border:1px solid var(--line)}
 .sheet h3{font-size:28px;margin-bottom:6px}
-.sheet label{display:block;font:400 12px "Courier Prime",monospace;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 4px}
+.sheet label{display:block;font:400 12px Federo,Georgia,serif;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 4px}
 .sheet input{width:100%;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:8px 2px;min-height:42px;background:transparent}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .cats{display:flex;flex-wrap:wrap;gap:6px}
 .cats button{border:1px solid var(--c);background:var(--f);border-radius:999px;padding:0 12px;min-height:36px;font-size:13px}
 .cats button[aria-pressed=true]{background:var(--c);color:#fff}
 .wd{display:flex;gap:4px}
-.wd button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;font:400 12px "Courier Prime",monospace;padding:0}
+.wd button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;font:400 12px Federo,Georgia,serif;padding:0}
 .wd button[aria-pressed=true]{background:var(--ink);color:var(--pap)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .acts .btn{flex:1 1 100%}
@@ -133,9 +137,9 @@ nav.bot em{position:absolute;top:8px;left:calc(50% + 8px);font:700 10px Inter,sa
 .toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);opacity:0;visibility:hidden;background:var(--ink);color:var(--pap);padding:10px 12px 10px 16px;border-radius:14px;display:flex;gap:12px;align-items:center;transition:transform .25s,opacity .25s;z-index:30;max-width:92vw;font-size:14px}
 .toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
 .toast button{border:1px solid var(--pap);background:transparent;color:var(--pap);border-radius:999px;min-height:34px;padding:0 12px}
-.sync{text-align:center;font:400 12px "Courier Prime",monospace;color:var(--mut);margin-top:18px}
+.sync{text-align:center;font:400 12px Federo,Georgia,serif;color:var(--mut);margin-top:18px}
 @media(max-width:900px){.cg{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.hero{grid-template-columns:1fr}.hero svg{max-height:100px}.panel{padding:10px}.lhead .ic{width:60px;height:60px}}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.hero svg{max-height:170px}.panel{padding:12px}.lhead .ic{width:68px;height:78px;padding:14px 12px 10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -181,12 +185,12 @@ nav.bot em{position:absolute;top:8px;left:calc(50% + 8px);font:700 10px Inter,sa
 
 <script>
 {
-const CAT={aula:["Aula","#2f56a3","#e3e9f6"],academia:["Academia","#5f7f4c","#e5ecdc"],vender:["Vender","#b58a12","#f6ebc4"],cancelar:["Cancelar","#d6457e","#f9dde8"],organizar:["Organizar","#7a5135","#ece0d3"],pessoal:["Pessoal","#3f8580","#dcecea"]};
+const CAT={aula:["Aula","#7d68a8","#ece4f2"],academia:["Academia","#6e8f5a","#e7eddb"],vender:["Vender","#b8862b","#f5e7c6"],cancelar:["Cancelar","#c25a7c","#f6dfe6"],organizar:["Organizar","#4f7f78","#dcebe5"],pessoal:["Pessoal","#a0694f","#f1e2d6"]};
 const LISTS={
- cancelar:{n:"Cancelar",sub:"contratos, contas e papelada",acc:"#d6457e",g:["Apartamento e contas","Prefeitura","Banco e cartões","Celular e assinaturas","Escola e academia"],ph:"Ex.: seguro, Netflix…"},
- vender:{n:"Vender",sub:"o que vai virar dinheiro (ou doação)",acc:"#b58a12",g:["Móveis","Eletrônicos","Roupas e outros","Doar / jogar fora"],ph:"Ex.: geladeira, bicicleta, mesa…",price:1},
- comprar:{n:"Comprar",sub:"para a viagem e para os últimos dias",acc:"#2f56a3",g:["Viagem","Dia a dia","Presentes e lembranças"],ph:"Ex.: mala, cadeado, presentes…",price:1},
- organizar:{n:"Organizar",sub:"Dublin, saúde, apartamento e malas",acc:"#5f7f4c",g:["A definir","Primeiro","Dublin","Saúde e documentos","Apartamento","Malas e envio","Dia do voo","Depois de sair"],ph:"Ex.: separar roupas de inverno…"}
+ cancelar:{n:"Cancelar",sub:"contratos, contas e papelada",acc:"#c25a7c",g:["Apartamento e contas","Prefeitura","Banco e cartões","Celular e assinaturas","Escola e academia"],ph:"Ex.: seguro, Netflix…"},
+ vender:{n:"Vender",sub:"o que vai virar dinheiro (ou doação)",acc:"#b8862b",g:["Móveis","Eletrônicos","Roupas e outros","Doar / jogar fora"],ph:"Ex.: geladeira, bicicleta, mesa…",price:1},
+ comprar:{n:"Comprar",sub:"para a viagem e para os últimos dias",acc:"#7d68a8",g:["Viagem","Dia a dia","Presentes e lembranças"],ph:"Ex.: mala, cadeado, presentes…",price:1},
+ organizar:{n:"Organizar",sub:"Dublin, saúde, apartamento e malas",acc:"#6e8f5a",g:["A definir","Primeiro","Dublin","Saúde e documentos","Apartamento","Malas e envio","Dia do voo","Depois de sair"],ph:"Ex.: separar roupas de inverno…"}
 };
 const OLD2=new Set(["Avisar imobiliária/proprietário da saída (ver no contrato o prazo de aviso — 解約通知)","Comprar passagem","Separar tudo: vender, doar, levar, jogar fora","Anunciar coisas no Mercari / Jimoty / grupos","Avisar a escola e pedir documentos/certificados","Agendar coleta de lixo grande na prefeitura (粗大ごみ) e comprar os selos no konbini","Eletrodomésticos (geladeira, máquina, TV, ar): vender ou pagar reciclagem (家電リサイクル)","Pedir orçamento para enviar caixas (Japan Post / EMS / navio)","Cancelar assinaturas (Amazon, streaming, academia, apps)","Cancelar luz (電気) com data final no dia da saída","Cancelar gás (ガス) com data final","Cancelar água (水道) com data final","Cancelar internet e combinar devolução do roteador","Cancelar NHK","Prefeitura: notificação de saída (転出届) — até 14 dias antes","Prefeitura: encerrar seguro de saúde (国保) e pensão (年金), devolver cartão do seguro","Prefeitura: resolver imposto residencial (pagar antes ou indicar 納税管理人)","Juntar documentos para pedir a devolução da pensão (脱退一時金) depois de sair","Agendar vistoria de saída (立ち会い) e entrega das chaves","Cancelar cartão de crédito japonês","Mandar dinheiro para fora e decidir quando fechar a conta do banco","Limpar o apartamento","Cancelar o celular (por último — banco usa SMS)","Vistoria e entregar as chaves","Entregar o zairyu card (在留カード) na imigração do aeroporto","Pedir a devolução da pensão (脱退一時金) — prazo de 2 anos","Conferir devolução do depósito (敷金)"]);
 const OLD3=new Set(["Comprar a passagem ✈ (prioridade: o resto depende da data)", "Malas / caixas para levar", "Cadeado e balança de mala", "Aviso de saída para a imobiliária (ver prazo no contrato — 解約通知)", "Luz (電気) — data final no dia da saída", "Gás (ガス) — data final", "Água (水道) — data final", "Internet + devolver o roteador", "NHK", "Notificação de saída (転出届) — até 14 dias antes", "Seguro de saúde (国保) e pensão (年金) — devolver o cartão do seguro", "Imposto residencial: pagar antes ou indicar 納税管理人", "Cartão de crédito japonês", "Conta do banco (fechar depois de receber tudo)", "Assinaturas (Amazon, streaming, apps)", "Academia", "Celular — por último (o banco usa SMS)", "Avisar a escola e pedir certificados", "Separar tudo: vender / doar / levar / jogar fora", "Ler o contrato do apartamento", "Agendar coleta de lixo grande (粗大ごみ) + selos no konbini", "Eletrodomésticos: vender ou pagar reciclagem (家電リサイクル)", "Agendar vistoria de saída (立ち会い)", "Limpar o apartamento", "Juntar documentos para devolução da pensão (脱退一時金)", "Passaporte, visto e documentos numa pasta só", "Orçamento para enviar caixas (Japan Post / EMS / navio)", "Enviar as caixas", "Mandar dinheiro para fora do Japão", "Vistoria e entrega das chaves", "Entregar o zairyu card (在留カード) no aeroporto", "Pedir a devolução da pensão (脱退一時金) — prazo de 2 anos", "Conferir a devolução do depósito (敷金)"]);
@@ -295,14 +299,29 @@ function plan(){
 const occ=d=>S.events.filter(e=>e.rep&&e.rep.length?(e.rep.includes(P(d).getDay())&&d>=e.date&&!(e.skip||[]).includes(d)):e.date===d).sort((a,b)=>mins(a.s)-mins(b.s));
 const hasStuff=d=>occ(d).some(e=>!e.rep)||S.items.some(i=>i.due===d&&!i.done);
 
-const FUJI=`<svg viewBox="0 0 360 170" aria-hidden="true"><circle cx="262" cy="46" r="20" fill="#e8749f"/>
-<path d="M40 150 L150 52 Q160 44 172 52 L290 150" fill="#fbf8f2" stroke="#3a2a20" stroke-width="1.5"/>
-<path d="M134 67 L150 52 Q160 44 172 52 L188 66 L178 74 L168 64 L158 76 L148 66 Z" fill="#3a2a20"/>
-${[...Array(14)].map((_,i)=>`<path d="M${70+i*15} 150 L${110+i*7} ${100+(i%3)*6}" stroke="#5f7f4c" stroke-width=".8" opacity=".55"/>`).join("")}
-<path d="M0 150 H360" stroke="#3a2a20" stroke-width="1.5"/>
-<path d="M20 150 Q60 128 100 150 M250 150 Q300 120 350 150" fill="none" stroke="#3a2a20" stroke-width="1"/>
-<g transform="translate(70 34) rotate(-12)" fill="none" stroke="#2f56a3" stroke-width="1.4"><path d="M0 8 L40 6 L52 0 Q58 0 56 6 L48 12 L10 16 Z"/><path d="M22 7 L14 -6 L20 -6 L32 7 M24 14 L18 24 L24 24 L34 13"/></g>
-<path d="M30 52 q40 -18 80 -4" fill="none" stroke="#2f56a3" stroke-dasharray="3 5" stroke-width="1.2"/></svg>`;
+const LEAF='<path d="M0 0 C-14 -4 -18 -20 -6 -26 C0 -29 4 -24 0 -20 C4 -24 10 -29 15 -25 C24 -17 14 -3 0 0Z" fill="#7d9a8f" stroke="#4f6b63" stroke-width=".8"/><path d="M0 -3 C-6 -9 -6 -16 0 -19 C6 -16 6 -9 0 -3Z" fill="none" stroke="#e7efe6" stroke-width="1.2" stroke-dasharray="2 2.5"/>';
+const FLW='<path d="M0 0 C-3 -9 -10 -16 -8 -26 C-5 -20 -2 -18 0 -14 C1 -20 3 -26 8 -30 C7 -22 6 -14 2 -6Z" fill="#d97b9b" stroke="#9c3d5f" stroke-width=".7"/><path d="M0 0 C4 -8 12 -12 14 -22 C9 -17 5 -15 2 -12" fill="#c25a7c" stroke="#9c3d5f" stroke-width=".7"/><circle r="2.2" fill="#9c3d5f"/>';
+const FUJI=`<svg viewBox="0 0 360 210" aria-hidden="true"><defs><clipPath id="ar"><path d="M70 210 V100 A110 92 0 0 1 290 100 V210 Z"/></clipPath>
+<g id="lf">${LEAF}</g><g id="fw">${FLW}</g></defs>
+<g clip-path="url(#ar)"><rect width="360" height="210" fill="#f6ead2"/>
+${[...Array(24)].map((_,i)=>{const a=i*Math.PI/12;return`<path d="M180 104 L${180+Math.cos(a)*130} ${104+Math.sin(a)*130}" stroke="#ead3a6" stroke-width="5"/>`}).join("")}
+<circle cx="180" cy="104" r="58" fill="#f4dccb" stroke="#c99a3b" stroke-width="1.4"/><circle cx="180" cy="104" r="50" fill="none" stroke="#c99a3b" stroke-width=".7" stroke-dasharray="1 4"/>
+<path d="M60 210 L162 108 Q180 92 198 108 L300 210Z" fill="#a9bdb4" stroke="#4f6b63" stroke-width="1.2"/>
+<path d="M147 123 L162 108 Q180 92 198 108 L213 123 L203 130 L192 118 L181 131 L169 118 L157 130Z" fill="#fbf5e9" stroke="#4f6b63" stroke-width=".8"/>
+${[0,1,2].map(i=>`<path d="M60 ${186+i*8} q15 -6 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#7d9a8f" stroke-width="1"/>`).join("")}</g>
+<path d="M70 210 V100 A110 92 0 0 1 290 100 V210" fill="none" stroke="#4a3a2b" stroke-width="1.6"/><path d="M78 210 V101 A102 84 0 0 1 282 101 V210" fill="none" stroke="#cdb48a" stroke-width="1"/>
+<path d="M70 18 C40 40 60 80 30 110 C10 130 30 170 14 208 M290 18 C320 40 300 80 330 110 C350 130 330 170 346 208" fill="none" stroke="#6e8f5a" stroke-width="1.8"/>
+<use href="#lf" transform="translate(44 196) rotate(-20)"/><use href="#lf" transform="translate(30 150) rotate(25) scale(.8)"/><use href="#lf" transform="translate(318 196) rotate(20) scale(-1 1)"/><use href="#lf" transform="translate(332 150) rotate(-25) scale(-.8 .8)"/>
+<use href="#fw" transform="translate(52 100) rotate(-15)"/><use href="#fw" transform="translate(30 62) rotate(10) scale(.8)"/><use href="#fw" transform="translate(68 22) rotate(-30) scale(.7)"/>
+<use href="#fw" transform="translate(308 100) rotate(15) scale(-1 1)"/><use href="#fw" transform="translate(330 62) rotate(-10) scale(-.8 .8)"/><use href="#fw" transform="translate(292 22) rotate(30) scale(-.7 .7)"/>
+<g transform="translate(222 52) rotate(-10)" fill="none" stroke="#7d68a8" stroke-width="1.2"><path d="M0 6 L28 5 L37 0 Q41 0 40 4 L34 9 L7 12Z"/><path d="M16 5.5 L10 -4 L14 -4 L23 5.5 M17 10.5 L13 18 L17 18 L25 10"/></g></svg>`;
+const FLOUR=`<svg class="orn" viewBox="0 0 400 34" aria-hidden="true"><g fill="none" stroke="#6e8f5a" stroke-width="1.5" stroke-linecap="round">
+<path id="hv" d="M200 17 C185 17 176 4 160 7 C142 10 150 28 132 27 C116 26 122 10 106 12 C90 14 92 25 76 22 C60 19 50 17 8 17"/>
+<use href="#hv" transform="translate(400 0) scale(-1 1)"/></g>
+<g fill="#a9c1a0" stroke="#5d7a63" stroke-width=".7"><ellipse cx="160" cy="9" rx="7" ry="3" transform="rotate(-25 160 9)"/><ellipse cx="240" cy="9" rx="7" ry="3" transform="rotate(25 240 9)"/>
+<ellipse cx="118" cy="20" rx="6" ry="2.6" transform="rotate(30 118 20)"/><ellipse cx="282" cy="20" rx="6" ry="2.6" transform="rotate(-30 282 20)"/></g>
+<circle cx="200" cy="17" r="5" fill="#d97b9b" stroke="#9c3d5f" stroke-width=".8"/><circle cx="200" cy="17" r="9" fill="none" stroke="#c99a3b" stroke-width=".8"/>
+<circle cx="76" cy="22" r="2.4" fill="#c99a3b"/><circle cx="324" cy="22" r="2.4" fill="#c99a3b"/></svg>`;
 
 function navHTML(){const c=k=>S.items.filter(i=>i.list===k&&!i.done).length;
   $("nav").innerHTML=[["semana","Semana"],...Object.entries(LISTS).map(([k,v])=>[k,v.n])].map(([k,n])=>
@@ -354,14 +373,14 @@ function calHTML(){
 function semanaHTML(){
   const t=today(),open=S.items.filter(i=>!i.done).length,tk=S.items.find(i=>i.t.startsWith("Comprar a passagem"));
   const lead=tk&&!tk.done?`Entrega do apartamento: <mark>17 de janeiro</mark>. Primeiro passo: comprar a passagem.`:S.moveDate?`Faltam <mark>${Math.max(0,Math.round((P(S.moveDate)-P(t))/864e5))} dias</mark> para o voo.`:`Uma coisa de cada vez.`;
-  return`<section class="hero"><div><h1>${esc(MES(sel))}</h1><div class="mono">${open} pendentes · ${S.items.filter(i=>i.done).length} feitas</div><div class="lead">${lead}</div></div>${FUJI}</section>
+  return`<section class="hero"><div><h1>${esc(MES(sel))}</h1><div class="mono">${open} pendentes · ${S.items.filter(i=>i.done).length} feitas</div><div class="lead">${lead}</div></div>${FUJI}</section>${FLOUR}
    <div class="cg">${calHTML()}${sideHTML()}</div>`}
 
 function listHTML(k){
   const L=LISTS[k],arr=S.items.filter(i=>i.list===k),d=arr.filter(i=>i.done).length,f=grpF[k]||"Tudo";
   const groups=f==="Tudo"?L.g:[f];
   let h=`<div class="lp"><div class="lhead"><div><h1>${L.n}</h1><div class="mono muted">${L.sub}</div></div>
-   <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="${L.acc}" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg></div>
+   <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="${L.acc}" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg></div>${FLOUR}
    <div class="lmeta" style="--acc:${L.acc}"><span>${d} de ${arr.length} feitos</span><div class="bar"><i style="width:${arr.length?d/arr.length*100:0}%"></i></div></div>
    <div class="tabs" role="tablist">${["Tudo",...L.g].map(g=>`<button role="tab" data-g="${esc(g)}" aria-selected="${g===f}">${esc(g)}</button>`).join("")}</div>
    <div class="sheetp"><form class="add" id="af"><input id="t" placeholder="${esc(L.ph)}" aria-label="Novo item" required>
