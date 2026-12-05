@@ -55,6 +55,18 @@ button{cursor:pointer}
 .strip button.t b{color:var(--pink)}
 .scroll{overflow-x:auto}
 .cal{display:grid;grid-template-columns:46px repeat(var(--n),minmax(0,1fr));min-width:calc(46px + var(--n)*var(--cw))}
+.cal>.c0,.hours{position:sticky;left:0;background:var(--pap);z-index:3}
+.dh{border:0;background:transparent;border-radius:12px;padding:4px 0 6px;margin:0 3px 8px;font:600 11px Cinzel,Georgia,serif;color:var(--mut);line-height:1.2}
+.dh b{display:block;font:600 21px "Cormorant Garamond",serif;color:var(--ink)}
+.dh.s{background:var(--night);color:#d9cbbb}.dh.s b{color:var(--gold2)}.dh.t:not(.s) b{color:var(--pink)}
+.col.s{background-color:rgba(91,85,166,.07)}
+.dayl{margin:0 0 12px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:#fffaf0}
+.dayl h3{font-size:21px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.dayl h3 small{font:400 12px Cinzel,Georgia,serif;color:var(--mut)}
+.evr .dot{width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+.evr .tm{font:600 12px Cinzel,Georgia,serif;color:var(--mut);flex:none;white-space:nowrap;width:86px}
+.evb{flex:1;border:0;background:transparent;text-align:left;padding:6px 0;font-size:15px;color:var(--ink)}
+.evb.dn{text-decoration:line-through;color:var(--mut)}
 .hours div{height:50px;font-family:Cinzel,Georgia,serif;font-size:11px;color:var(--mut);transform:translateY(-7px);padding-right:6px;text-align:right}
 .col{position:relative;border-left:1px solid var(--line);background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 50px);cursor:copy}
 .col.t{background-color:#f6efe2}
@@ -345,30 +357,36 @@ function sideHTML(){
   let mini=["S","T","Q","Q","S","S","D"].map(x=>`<span>${x}</span>`).join("");
   for(let i=0;i<42;i++){const d=add(start,i);if(i===35&&d.slice(0,7)!==mon)break;
     mini+=`<button data-day="${d}" class="${d.slice(0,7)!==mon?"o ":""}${d===t?"t ":""}${d===sel?"s ":""}${hasStuff(d)?"d":""}" aria-label="${d}">${P(d).getDate()}</button>`}
-  const late=sel===t?S.items.filter(i=>!i.done&&i.due&&i.due<t):[];
-  const all=[...late,...S.items.filter(i=>i.due===sel).sort((a,b)=>a.done-b.done)];
   const wk=monday(sel),tot={};for(let i=0;i<7;i++)for(const e of occ(add(wk,i)))tot[e.cat]=(tot[e.cat]||0)+(mins(e.e)-mins(e.s))/60;
   const mx=Math.max(1,...Object.values(tot));
   return`<aside class="side">
-   <div class="panel"><h3>${sel===t?"Para hoje":"Para "+esc(P(sel).toLocaleDateString("pt-BR",{weekday:"short",day:"numeric"}))}<small>${all.filter(i=>!i.done).length} pendente(s)</small></h3>
-    <ul class="rows">${all.length?all.map(i=>rowHTML(i,true)).join(""):`<li class="muted">Nada com prazo neste dia. Nas listas, toque em “agendar”.</li>`}</ul></div>
    <div class="panel"><div class="mh"><button class="nb" id="mp" aria-label="Mês anterior">‹</button><b>${esc(MES(mon+"-01"))} ${mon.slice(0,4)}</b><button class="nb" id="mn" aria-label="Próximo mês">›</button></div><div class="mini">${mini}</div></div>
    <div class="panel"><h3>Tempo na semana<small>${P(wk).getDate()}–${P(add(wk,6)).getDate()}</small></h3>
     ${Object.keys(CAT).filter(k=>tot[k]).map(k=>`<div class="br"><span>${CAT[k][0]}</span><div class="bar"><i style="width:${tot[k]/mx*100}%;background:${CAT[k][1]}"></i></div><em>${+tot[k].toFixed(1)} h</em></div>`).join("")||`<div class="muted">Nada nesta semana.</div>`}</div>
   </aside>`}
+
+function dayHTML(){
+  const t=today(),late=sel===t?S.items.filter(i=>!i.done&&i.due&&i.due<t):[];
+  const all=[...late,...S.items.filter(i=>i.due===sel).sort((a,b)=>a.done-b.done)];
+  const ev=mode==="semana"?occ(sel):[];
+  const nm=sel===t?"Hoje":P(sel).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"short"}).replace(".","").replace(/^./,c=>c.toUpperCase());
+  const evs=ev.map(e=>`<li class="evr"><span class="dot" style="--c:${(CAT[e.cat]||CAT.pessoal)[1]}"></span><span class="tm">${esc(e.s)}–${esc(e.e)}</span><button class="evb ${e.done?"dn":""}" data-ev="${esc(e.id)}" data-d="${sel}">${esc(e.t)}</button></li>`).join("");
+  return`<div class="dayl"><h3>${esc(nm)}<small>${all.filter(i=>!i.done).length} tarefa(s)${ev.length?` · ${ev.length} compromisso(s)`:""}</small></h3>
+   <ul class="rows">${evs}${all.map(i=>rowHTML(i,true)).join("")}${!all.length&&!ev.length?`<li class="muted">Nada marcado para este dia.</li>`:!all.length?`<li class="muted">Nenhuma tarefa com prazo neste dia.</li>`:""}</ul></div>`}
 
 function calHTML(){
   const t=today(),wk=monday(sel),days=mode==="semana"?[...Array(7)].map((_,i)=>add(wk,i)):[sel],n=days.length;
   let h=`<div class="panel"><div class="ph"><h2>${mode==="semana"?"Semana":esc(P(sel).toLocaleDateString("pt-BR",{weekday:"long"}).replace(/^./,c=>c.toUpperCase()))}</h2>
    <button class="nb" id="pw" aria-label="Anterior">‹</button><button class="nb" id="nw" aria-label="Próximo">›</button><button class="pill" id="tw">Hoje</button>
    <div class="seg" role="group" aria-label="Visão"><button data-m="dia" aria-pressed="${mode==="dia"}">Dia</button><button data-m="semana" aria-pressed="${mode==="semana"}">Semana</button></div></div>
-   <div class="strip">${[...Array(7)].map((_,i)=>{const d=add(wk,i);return`<button data-day="${d}" class="${d===sel&&mode==="dia"?"s ":""}${d===t?"t":""}">${WD[P(d).getDay()]}<b>${P(d).getDate()}</b></button>`}).join("")}</div>
-   <div class="scroll"><div class="cal" style="--n:${n};--cw:${n>1?"90px":"200px"}"><div class="hours">${[...Array(H1-H0)].map((_,i)=>`<div>${i?pad(H0+i)+":00":""}</div>`).join("")}</div>`;
+   ${mode==="dia"?`<div class="strip">${[...Array(7)].map((_,i)=>{const d=add(wk,i);return`<button data-day="${d}" class="${d===sel?"s ":""}${d===t?"t":""}">${WD[P(d).getDay()]}<b>${P(d).getDate()}</b></button>`}).join("")}</div>`:`<p class="note" style="margin:0 0 8px">Toque no dia para ver as tarefas dele aqui embaixo.</p>`}
+   ${dayHTML()}
+   <div class="scroll"><div class="cal" style="--n:${n};--cw:${n>1?"92px":"200px"}">${mode==="semana"?`<div class="c0"></div>${days.map(d=>`<button class="dh ${d===sel?"s ":""}${d===t?"t":""}" data-day="${d}">${WD[P(d).getDay()]}<b>${P(d).getDate()}</b></button>`).join("")}`:""}<div class="hours">${[...Array(H1-H0)].map((_,i)=>`<div>${i?pad(H0+i)+":00":""}</div>`).join("")}</div>`;
   for(const d of days){
     const ev=occ(d).filter(e=>mins(e.e)>H0*60&&mins(e.s)<H1*60),lane=[],ends=[];
     for(const e of ev){let l=ends.findIndex(x=>x<=mins(e.s));if(l<0){l=ends.length;ends.push(0)}ends[l]=mins(e.e);lane.push(l)}
     const L=Math.max(1,ends.length);
-    h+=`<div class="col ${d===t?"t":""}" data-col="${d}" style="height:${(H1-H0)*HP}px">`;
+    h+=`<div class="col ${d===t?"t ":""}${mode==="semana"&&d===sel?"s":""}" data-col="${d}" style="height:${(H1-H0)*HP}px">`;
     ev.forEach((e,i)=>{const c=CAT[e.cat]||CAT.pessoal,top=(Math.max(mins(e.s),H0*60)-H0*60)/60*HP,ht=Math.max(22,(Math.min(mins(e.e),H1*60)-Math.max(mins(e.s),H0*60))/60*HP-3);
       h+=`<button class="ev ${e.done?"dn":""}" data-ev="${esc(e.id)}" data-d="${d}" style="--c:${c[1]};--f:${c[2]};top:${top+1}px;height:${ht}px;left:calc(${lane[i]/L*100}% + 3px);width:calc(${100/L}% - 6px)">${esc(e.t)}${ht>34?`<small>${esc(e.s)}–${esc(e.e)}</small>`:""}</button>`});
     if(d===t){const now=new Date(),nm=now.getHours()*60+now.getMinutes();if(nm>=H0*60&&nm<=H1*60)h+=`<div class="now" style="top:${(nm-H0*60)/60*HP}px"></div>`}
@@ -410,6 +428,8 @@ function render(){
   if(S.moveDate){const n=Math.round((P(S.moveDate)-P(today()))/864e5);$("dchip").innerHTML=n>0?`voo em <b>${n}</b> dia${n>1?"s":""}`:n===0?"<b>voo hoje!</b>":"boa viagem ✈"}
   else{const n=Math.round((P(S.handover||"2027-01-17")-P(today()))/864e5);$("dchip").innerHTML=n>=0?`apto em <b>${n}</b> dias · voo?`:"data do voo?"}
   $("main").innerHTML=tab==="semana"?semanaHTML():listHTML(tab);
+  const sc=document.querySelector(".cg .scroll"),dh=sc&&sc.querySelector(".dh.s");
+  if(dh)sc.scrollLeft=Math.max(0,dh.offsetLeft-46-(sc.clientWidth-46-dh.offsetWidth)/2);
 }
 
 function openEv(e,d,pre){edId=e?e.id:null;edDate=d;
@@ -450,7 +470,7 @@ $("nav").onclick=e=>{const b=e.target.closest("[data-tab]");if(b){tab=b.dataset.
 $("new").onclick=()=>openEv(null,sel);
 $("main").addEventListener("click",e=>{
   const q=s=>e.target.closest(s),day=q("[data-day]"),ev=q("[data-ev]"),ck=q("[data-ck]"),sch=q("[data-sch]"),del=q("[data-del]"),g=q("[data-g]"),m=q("[data-m]"),id=e.target.id;
-  if(day){sel=day.dataset.day;mon=sel.slice(0,7);render();return}
+  if(day){const fromMini=!!day.closest(".mini");sel=day.dataset.day;mon=sel.slice(0,7);render();if(fromMini)document.querySelector(".cg .panel")?.scrollIntoView({behavior:"smooth",block:"start"});return}
   if(ev){openEv(S.events.find(x=>x.id===ev.dataset.ev),ev.dataset.d);return}
   if(ck){const i=S.items.find(x=>x.id===ck.dataset.ck);i.done=!i.done;i.doneAt=i.done?today():"";persist();render();return}
   if(sch){const i=S.items.find(x=>x.id===sch.dataset.sch);const c={vender:"vender",cancelar:"cancelar",organizar:"organizar"}[i.list]||"pessoal";
