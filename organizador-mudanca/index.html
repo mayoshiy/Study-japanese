@@ -125,7 +125,7 @@ form.add #t{flex:1 1 240px}
 .tot{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--ink);margin-top:10px}
 .note{font-size:13px;color:var(--mut);margin-top:12px}
 nav.bot{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(#2e2a55,#1f1c45);border-top:2px solid var(--gold);display:flex;justify-content:center;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
-nav.bot div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(640px,100%)}
+nav.bot div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:min(720px,100%)}
 nav.bot button{border:0;background:transparent;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 11px Cinzel,Georgia,serif;color:#c9bfe8;position:relative}
 nav.bot svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 nav.bot button[aria-current=page]{color:var(--gold2);font-weight:700}
@@ -199,12 +199,13 @@ nav.bot em{position:absolute;top:8px;left:calc(50% + 8px);font:700 10px Inter,sa
 
 <script>
 {
-const CAT={aula:["Aula","#5b55a6","#e6e3f5"],academia:["Academia","#3f7f7a","#dcece9"],vender:["Vender","#b28a3c","#f4e8cc"],cancelar:["Cancelar","#b8507a","#f5dbe6"],organizar:["Organizar","#7e5aa8","#ece2f5"],pessoal:["Pessoal","#4e6c9e","#dfe7f3"]};
+const CAT={aula:["Aula","#5b55a6","#e6e3f5"],academia:["Academia","#5c8a4e","#e3eedb"],saude:["Saúde","#2f8f9d","#daf0f2"],vender:["Vender","#b28a3c","#f4e8cc"],cancelar:["Cancelar","#b8507a","#f5dbe6"],organizar:["Organizar","#7e5aa8","#ece2f5"],pessoal:["Pessoal","#4e6c9e","#dfe7f3"]};
 const LISTS={
  cancelar:{n:"Cancelar",sub:"contratos, contas e papelada",acc:"#b8507a",g:["Apartamento e contas","Prefeitura","Banco e cartões","Celular e assinaturas","Escola e academia"],ph:"Ex.: seguro, Netflix…"},
  vender:{n:"Vender",sub:"o que vai virar dinheiro (ou doação)",acc:"#b28a3c",g:["Móveis","Eletrônicos","Roupas e outros","Doar / jogar fora"],ph:"Ex.: geladeira, bicicleta, mesa…",price:1},
  comprar:{n:"Comprar",sub:"para a viagem e para os últimos dias",acc:"#5b55a6",g:["Viagem","Dia a dia","Presentes e lembranças"],ph:"Ex.: mala, cadeado, presentes…",price:1},
- organizar:{n:"Organizar",sub:"Dublin, saúde, apartamento e malas",acc:"#7e5aa8",g:["A definir","Primeiro","Dublin","Saúde e documentos","Apartamento","Malas e envio","Dia do voo","Depois de sair"],ph:"Ex.: separar roupas de inverno…"}
+ organizar:{n:"Organizar",sub:"passagem, saúde, apartamento e malas",acc:"#7e5aa8",g:["A definir","Passagem e estadia","Saúde","Apartamento","Malas","Documentos de viagem","Dia do voo"],ph:"Ex.: separar roupas de inverno…"},
+ dublin:{n:"Dublin",sub:"chegada e primeiras semanas",acc:"#4e6c9e",g:["Chegada","Trabalho e estudos","Cuidados pessoais","Pendências do Japão"],ph:"Ex.: conhecer o bairro…"}
 };
 const OLD2=new Set(["Avisar imobiliária/proprietário da saída (ver no contrato o prazo de aviso — 解約通知)","Comprar passagem","Separar tudo: vender, doar, levar, jogar fora","Anunciar coisas no Mercari / Jimoty / grupos","Avisar a escola e pedir documentos/certificados","Agendar coleta de lixo grande na prefeitura (粗大ごみ) e comprar os selos no konbini","Eletrodomésticos (geladeira, máquina, TV, ar): vender ou pagar reciclagem (家電リサイクル)","Pedir orçamento para enviar caixas (Japan Post / EMS / navio)","Cancelar assinaturas (Amazon, streaming, academia, apps)","Cancelar luz (電気) com data final no dia da saída","Cancelar gás (ガス) com data final","Cancelar água (水道) com data final","Cancelar internet e combinar devolução do roteador","Cancelar NHK","Prefeitura: notificação de saída (転出届) — até 14 dias antes","Prefeitura: encerrar seguro de saúde (国保) e pensão (年金), devolver cartão do seguro","Prefeitura: resolver imposto residencial (pagar antes ou indicar 納税管理人)","Juntar documentos para pedir a devolução da pensão (脱退一時金) depois de sair","Agendar vistoria de saída (立ち会い) e entrega das chaves","Cancelar cartão de crédito japonês","Mandar dinheiro para fora e decidir quando fechar a conta do banco","Limpar o apartamento","Cancelar o celular (por último — banco usa SMS)","Vistoria e entregar as chaves","Entregar o zairyu card (在留カード) na imigração do aeroporto","Pedir a devolução da pensão (脱退一時金) — prazo de 2 anos","Conferir devolução do depósito (敷金)"]);
 const OLD3=new Set(["Comprar a passagem ✈ (prioridade: o resto depende da data)", "Malas / caixas para levar", "Cadeado e balança de mala", "Aviso de saída para a imobiliária (ver prazo no contrato — 解約通知)", "Luz (電気) — data final no dia da saída", "Gás (ガス) — data final", "Água (水道) — data final", "Internet + devolver o roteador", "NHK", "Notificação de saída (転出届) — até 14 dias antes", "Seguro de saúde (国保) e pensão (年金) — devolver o cartão do seguro", "Imposto residencial: pagar antes ou indicar 納税管理人", "Cartão de crédito japonês", "Conta do banco (fechar depois de receber tudo)", "Assinaturas (Amazon, streaming, apps)", "Academia", "Celular — por último (o banco usa SMS)", "Avisar a escola e pedir certificados", "Separar tudo: vender / doar / levar / jogar fora", "Ler o contrato do apartamento", "Agendar coleta de lixo grande (粗大ごみ) + selos no konbini", "Eletrodomésticos: vender ou pagar reciclagem (家電リサイクル)", "Agendar vistoria de saída (立ち会い)", "Limpar o apartamento", "Juntar documentos para devolução da pensão (脱退一時金)", "Passaporte, visto e documentos numa pasta só", "Orçamento para enviar caixas (Japan Post / EMS / navio)", "Enviar as caixas", "Mandar dinheiro para fora do Japão", "Vistoria e entrega das chaves", "Entregar o zairyu card (在留カード) no aeroporto", "Pedir a devolução da pensão (脱退一時金) — prazo de 2 anos", "Conferir a devolução do depósito (敷金)"]);
@@ -242,7 +243,7 @@ const TPL=[
  ["organizar","Depois de sair","Pedir a devolução da pensão (脱退一時金) — prazo de 2 anos",null,14,""],
  ["organizar","Depois de sair","Conferir a devolução do depósito (敷金)",null,30,""]
 ];
-const ICON={semana:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+const ICON={dublin:'<path d="M3.5 12.5L20.5 4l-5 16-3.5-6.5z"/><path d="M12 13.5l8.5-9.5"/>',semana:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
  cancelar:'<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 10l6 6M15 10l-6 6"/>',
  vender:'<path d="M3.5 12.5l8-8h8v8l-8 8z"/><circle cx="15.5" cy="8.5" r="1.3"/>',
  comprar:'<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 016 0v2"/>',
@@ -276,7 +277,7 @@ async function flush(){if(saving||!dirty)return;saving=true;dirty=false;
   saving=false;if(dirty)flush()}
 
 /* migração + plano (roda uma vez por versão; depois tudo é editável) */
-function plan(){
+function planV4(){
   if(S.plan>=4)return;
   const t=today(),dow=P(t).getDay(),base=(dow===6||dow===0)?add(monday(t),7):monday(t);
   S.events=(S.events||[]).map(e=>({...e,cat:e.cat==="burocracia"?"cancelar":e.cat==="casa"?"organizar":e.cat}));
@@ -310,7 +311,157 @@ function plan(){
   S.plan=4;persist();
 }
 
-const occ=d=>S.events.filter(e=>e.rep&&e.rep.length?(e.rep.includes(P(d).getDay())&&d>=e.date&&!(e.skip||[]).includes(d)):e.date===d).sort((a,b)=>mins(a.s)-mins(b.s));
+/* [lista, grupo, texto, data, dias do voo, nota] — checklist Irlanda, com o melhor momento para cada item */
+const TPL5=[
+ ["organizar","A definir","Data do voo",null,null,"Só depois de confirmar a vistoria e o início das aulas."],
+ ["organizar","A definir","Qual remédio e quantos dias de estoque pode levar","2026-12-15",null,"Perguntar na consulta."],
+ ["organizar","A definir","Mala extra ou só correio?","2026-12-27",null,""],
+ ["organizar","A definir","Endoscopia é indicada?","2026-12-15",null,"Perguntar na consulta."],
+ ["organizar","Passagem e estadia","Confirmar recebimento do pagamento da IH Dublin","2026-12-05",null,"E-mail hoje; a resposta chega na semana."],
+ ["organizar","Passagem e estadia","Confirmar início das aulas","2026-12-05",null,"Precisa disso antes de comprar a passagem."],
+ ["organizar","Passagem e estadia","Confirmar reserva na Yugo Ardcairn House","2026-12-05",null,""],
+ ["organizar","Passagem e estadia","Pesquisar passagem Tóquio → Dublin","2026-12-06",null,"Comparar voos com duas malas de 23 kg, conexões e lounge com chuveiro."],
+ ["organizar","Passagem e estadia","Pagar acomodação estudantil","2026-12-10",null,"Depois de ter a passagem (datas certas)."],
+ ["organizar","Passagem e estadia","Reservar transfer do aeroporto","2026-12-10",null,""],
+ ["organizar","Passagem e estadia","Hospedagem temporária em Tóquio, se necessário","2026-12-11",null,"Só se o voo for alguns dias depois de 17/1."],
+ ["organizar","Passagem e estadia","Pesquisa de quartos até €1.000/mês","2027-01-31",null,"15 min por noite — está no calendário todo dia."],
+ ["organizar","Saúde","Dublin: procurar GPs que aceitem novos pacientes","2026-12-07",null,""],
+ ["organizar","Saúde","Pesquisar seguro-saúde adequado","2026-12-08",null,""],
+ ["organizar","Saúde","Marcar consulta médica no Japão","2026-12-09",null,""],
+ ["organizar","Saúde","Contratar seguro-saúde","2026-12-11",null,""],
+ ["organizar","Saúde","Consulta: relatório médico em inglês e receita de trazodona","2026-12-15",null,"Pedir o princípio ativo (成分名) em inglês e quantos dias pode levar."],
+ ["organizar","Saúde","Pedir cópias de exames recentes","2026-12-15",null,"Na mesma consulta."],
+ ["organizar","Saúde","Dublin: contatar GPs e agendar a primeira consulta","2026-12-20",null,"Contatar vários ao mesmo tempo. Se lotados: clínica particular ou GP online."],
+ ["organizar","Saúde","Exames de sangue pendentes","2026-12-21",null,""],
+ ["organizar","Saúde","Continuidade do tratamento dermatológico","2026-12-22",null,"Pedir relatório/receita para levar."],
+ ["organizar","Saúde","Consulta oftalmológica, se precisar","2026-12-23",null,""],
+ ["organizar","Saúde","Endoscopia, se indicada","2026-12-24",null,"Data depende do médico."],
+ ["organizar","Saúde","Organizar medicamentos conforme regras de entrada","2026-12-25",null,"Receita + embalagem original."],
+ ["organizar","Apartamento","Separar tudo em 4 pilhas: vender / levar na mala / mandar por correio / doar-lixo","2026-12-06",null,"KonMari: roupas → livros → papéis → komono → sentimentais."],
+ ["organizar","Apartamento","Vender móveis, eletrodomésticos, roupas e objetos","2026-12-12",null,"Coisas grandes primeiro. Anote cada item na aba Vender."],
+ ["organizar","Apartamento","Agendar descarte de móveis restantes (粗大ごみ)","2026-12-13",null,"Precisa de semanas de antecedência; selos no konbini."],
+ ["organizar","Apartamento","Eletrodomésticos: vender ou pagar reciclagem (家電リサイクル)","2026-12-20",null,""],
+ ["organizar","Apartamento","Limpar e fotografar o apartamento","2027-01-15",null,""],
+ ["organizar","Apartamento","Realizar vistoria e devolver chaves","2027-01-17",null,"ENTREGA DO APARTAMENTO."],
+ ["organizar","Malas","Separar roupas para levar e para vender","2026-12-06",null,"Rodada final em 26/12."],
+ ["organizar","Malas","Organizar cerâmicas, hanten, pijamas e tenugui","2026-12-12",null,""],
+ ["organizar","Malas","Verificar custo de envio de caixas pelo Japan Post","2026-12-13",null,"Navio demora semanas."],
+ ["organizar","Malas","Verificar regras alfandegárias irlandesas","2026-12-13",null,""],
+ ["organizar","Malas","Digitalizar documentos importantes","2026-12-14",null,""],
+ ["organizar","Malas","Fazer backup do MacBook, iPad e iPhone","2026-12-18",null,"Repetir em 16/1."],
+ ["organizar","Malas","Organizar facas japonesas e goshuincho","2026-12-19",null,"Facas só na mala despachada."],
+ ["organizar","Malas","Pesar tudo e decidir: mala extra ou correio","2026-12-27",null,""],
+ ["organizar","Malas","Organizar bagagem de mão","2026-12-29",null,""],
+ ["organizar","Malas","Despachar caixas pelo Japan Post","2027-01-08",null,"Guardar o código de rastreio."],
+ ["organizar","Malas","Pesar as duas malas de 23 kg","2027-01-16",null,""],
+ ["organizar","Documentos de viagem","Confirmar procedimentos do visto de estudante","2026-12-16",null,""],
+ ["organizar","Documentos de viagem","Passaportes italiano e brasileiro","2026-12-28",null,""],
+ ["organizar","Documentos de viagem","Confirmação de matrícula e acomodação","2026-12-28",null,""],
+ ["organizar","Documentos de viagem","Comprovantes de pagamento e financeiros","2026-12-28",null,""],
+ ["organizar","Documentos de viagem","Relatórios, receitas e exames médicos","2026-12-28",null,""],
+ ["organizar","Documentos de viagem","Diploma e históricos acadêmicos","2026-12-28",null,""],
+ ["organizar","Documentos de viagem","Certificados de japonês e JLPT","2026-12-28",null,""],
+ ["organizar","Documentos de viagem","Documentos para candidatura ao mestrado","2026-12-28",null,""],
+ ["organizar","Documentos de viagem","Seguro-saúde e cópias digitais dos documentos","2026-12-28",null,""],
+ ["organizar","Dia do voo","Entregar o zairyu card (在留カード) na imigração do aeroporto",null,0,""],
+ ["cancelar","Escola e academia","Informar oficialmente a saída da escola","2026-12-07",null,"Kuwahara-sensei + secretaria. Perguntar aviso, mensalidade/reembolso, passe de estudante."],
+ ["cancelar","Escola e academia","Pedir certificado, histórico e frequência","2026-12-07",null,"Pedir agora; retirar em 14/1."],
+ ["cancelar","Escola e academia","Cancelar academia Anytime Fitness","2026-12-08",null,"Pedir no balcão, antes de treinar. Para fim de janeiro; ver taxa e devolver o cartão."],
+ ["cancelar","Apartamento e contas","Confirmar data oficial de rescisão e horário da vistoria","2026-12-08",null,"Antes de comprar a passagem."],
+ ["cancelar","Apartamento e contas","Cancelar seguro residencial","2027-01-04",null,"Data final 17/1."],
+ ["cancelar","Apartamento e contas","Cancelar internet e agendar retirada da fibra óptica","2027-01-05",null,""],
+ ["cancelar","Apartamento e contas","Cancelar eletricidade, gás e água","2027-01-06",null,"Data final 17/1. Gás costuma pedir hora marcada com você presente."],
+ ["cancelar","Apartamento e contas","NHK","2027-01-06",null,""],
+ ["cancelar","Apartamento e contas","Pagar multa de rescisão de ¥99.000","2027-01-07",null,"Conforme contrato."],
+ ["cancelar","Apartamento e contas","Devolver equipamentos de internet","2027-01-15",null,""],
+ ["cancelar","Prefeitura","Prefeitura: só perguntar o que precisa (国保, impostos, pensão, My Number)","2026-12-14",null,"Visita rápida para chegar em janeiro sabendo tudo."],
+ ["cancelar","Prefeitura","Entregar notificação de saída (転出届)","2027-01-12",null,"Até 14 dias antes do voo. Prefeitura fecha de 29/12 a 3/1 e em 11/1 (feriado)."],
+ ["cancelar","Prefeitura","Resolver pendências do seguro nacional de saúde (国保)","2027-01-12",null,""],
+ ["cancelar","Prefeitura","Verificar impostos e previdência japonesa","2027-01-12",null,"Perguntar sobre 脱退一時金."],
+ ["cancelar","Prefeitura","Resolver situação do My Number","2027-01-12",null,""],
+ ["cancelar","Banco e cartões","Decidir manter ou encerrar contas bancárias","2026-12-17",null,""],
+ ["cancelar","Banco e cartões","Transferir o dinheiro e cancelar cartões que não vai usar","2027-01-12",null,""],
+ ["cancelar","Banco e cartões","Resolver pagamentos pendentes no Mercari e PayPay","2027-01-13",null,"Depois das últimas vendas."],
+ ["cancelar","Celular e assinaturas","Cancelar assinaturas desnecessárias","2027-01-07",null,"Ver no extrato o que cobra todo mês."],
+ ["cancelar","Celular e assinaturas","Cancelar celular sem perder a autenticação",null,-1,"Antes: trocar o SMS dos bancos e apps para app autenticador ou e-mail."],
+ ["comprar","Viagem","Comprar a passagem ✈","2026-12-10",null,"Data depois de 17/1, duas malas de 23 kg."],
+ ["comprar","Viagem","Mala grande","2026-12-16",null,""],
+ ["comprar","Viagem","Adaptador de tomada tipo G","2026-12-16",null,""],
+ ["comprar","Viagem","Casaco impermeável, quente e corta-vento com capuz","2026-12-17",null,""],
+ ["comprar","Viagem","Botas confortáveis, meias e roupas térmicas","2026-12-17",null,""],
+ ["comprar","Viagem","Lentes de contato para os primeiros meses","2026-12-23",null,""],
+ ["comprar","Viagem","Medicamentos habituais permitidos","2026-12-25",null,""],
+ ["comprar","Presentes e lembranças","Produtos favoritos de skincare e cabelo","2026-12-20",null,""],
+ ["comprar","Presentes e lembranças","Itens japoneses que quero guardar","2026-12-20",null,""],
+ ["comprar","Presentes e lembranças","Cerâmicas e lembranças do Japão","2027-01-03",null,"Embalagem reforçada; as frágeis vão no correio."],
+ ["dublin","Chegada","Fazer check-in na acomodação",null,1,""],["dublin","Chegada","Contratar plano de celular irlandês",null,1,""],
+ ["dublin","Chegada","Comprar Leap Card e conhecer o trajeto até a escola",null,2,""],["dublin","Chegada","Organizar conta bancária e Revolut",null,3,""],
+ ["dublin","Chegada","Encontrar farmácia próxima",null,3,""],["dublin","Chegada","Confirmar funcionamento do seguro-saúde",null,5,""],
+ ["dublin","Chegada","Consulta com GP e renovar receitas",null,7,""],["dublin","Chegada","Visitar quartos e conhecer possíveis colegas de apartamento",null,7,""],
+ ["dublin","Chegada","Encontrar academia",null,5,""],["dublin","Chegada","Solicitar PPS Number quando elegível",null,14,""],
+ ["dublin","Trabalho e estudos","Atualizar currículo em inglês e LinkedIn",null,10,""],["dublin","Trabalho e estudos","Procurar empregos que usem japonês",null,12,""],
+ ["dublin","Trabalho e estudos","Procurar vagas em cafés, lojas e moda",null,12,""],["dublin","Trabalho e estudos","Pesquisar prazos do mestrado na UAL",null,14,""],
+ ["dublin","Trabalho e estudos","Pesquisar curso de barista",null,20,""],["dublin","Trabalho e estudos","Organizar preparação para IELTS",null,21,""],
+ ["dublin","Trabalho e estudos","Montar portfólio de UGC e aplicar para vagas Tech",null,25,""],["dublin","Trabalho e estudos","Preparar documentos e portfólio para Fashion Business",null,30,""],
+ ["dublin","Cuidados pessoais","Encontrar dermatologista de confiança",null,21,""],["dublin","Cuidados pessoais","Montar plano anual para manchas e cicatrizes de acne",null,30,""],
+ ["dublin","Cuidados pessoais","Pesquisar cursos de atuação na Gaiety e Bow Street",null,30,""],["dublin","Cuidados pessoais","Pesquisar clínicas de microagulhamento e peeling",null,35,""],
+ ["dublin","Cuidados pessoais","Encontrar médico especialista em olheiras e Botox",null,40,""],
+ ["dublin","Pendências do Japão","Pedir a devolução da pensão (脱退一時金) — prazo de 2 anos",null,14,""],["dublin","Pendências do Japão","Conferir a devolução do depósito (敷金)",null,30,""]
+];
+const W5=[
+ ["2026-12-05","20:00","21:00","organizar","E-mails: IH Dublin (pagamento + início das aulas) e Yugo (reserva)"],
+ ["2026-12-06","13:00","14:30","pessoal","Pesquisar voos Tóquio → Dublin (2×23 kg, conexões, lounge)"],["2026-12-06","15:00","17:00","organizar","Separar roupas: levar / vender (KonMari)"],
+ ["2026-12-07","15:15","16:00","cancelar","Escola: avisar a saída + pedir certificado, histórico e frequência"],["2026-12-07","20:00","21:00","saude","Dublin: listar GPs que aceitam novos pacientes"],
+ ["2026-12-08","15:15","16:00","cancelar","Imobiliária: data da rescisão, vistoria e multa"],["2026-12-08","16:05","16:30","cancelar","Anytime Fitness: pedir cancelamento no balcão"],["2026-12-08","20:00","21:00","saude","Pesquisar seguro-saúde para a Irlanda"],
+ ["2026-12-09","15:15","15:45","saude","Marcar consulta médica no Japão"],["2026-12-09","20:00","21:00","pessoal","Comparar voos com as datas confirmadas"],
+ ["2026-12-10","15:15","16:15","pessoal","Comprar a passagem ✈"],["2026-12-10","20:00","21:00","organizar","Pagar a Yugo + reservar transfer do aeroporto"],
+ ["2026-12-11","15:15","16:15","saude","Contratar seguro-saúde"],["2026-12-11","16:30","17:30","organizar","Ver hospedagem temporária em Tóquio (se precisar)"],
+ ["2026-12-12","13:00","15:00","vender","Fotografar e anunciar móveis e eletro (Mercari / Jimoty)"],["2026-12-12","15:30","16:30","organizar","Separar cerâmicas, hanten, pijamas e tenugui"],
+ ["2026-12-13","13:00","13:30","organizar","Agendar descarte de móveis (粗大ごみ)"],["2026-12-13","13:30","14:30","organizar","Japan Post: custo das caixas + regras da alfândega"],["2026-12-13","16:00","16:30","pessoal","Planejar a próxima semana"],
+ ["2026-12-14","15:15","16:15","cancelar","Prefeitura: perguntar sobre 国保, impostos, pensão e My Number"],["2026-12-14","20:00","21:00","organizar","Digitalizar documentos importantes"],
+ ["2026-12-15","15:15","16:15","saude","Consulta: relatório em inglês, trazodona, cópias de exames"],["2026-12-15","20:00","20:30","vender","Responder compradores"],
+ ["2026-12-16","15:15","16:15","pessoal","Comprar mala grande + adaptador tipo G"],["2026-12-16","20:00","21:00","organizar","Confirmar procedimentos do visto de estudante"],
+ ["2026-12-17","15:15","16:15","pessoal","Comprar casaco, botas, meias e térmicas"],["2026-12-17","20:00","21:00","cancelar","Bancos: decidir manter ou encerrar contas"],
+ ["2026-12-18","15:15","17:00","vender","Entregar vendidos / responder compradores"],["2026-12-18","20:00","21:00","organizar","Backup do MacBook, iPad e iPhone"],
+ ["2026-12-19","13:00","15:00","vender","Entregar vendidos / loja de usados"],["2026-12-19","15:30","16:30","organizar","Facas japonesas e goshuincho"],
+ ["2026-12-20","13:00","15:00","pessoal","Comprar skincare, cabelo e itens japoneses"],["2026-12-20","16:00","17:00","saude","Dublin: contatar GPs e agendar 1ª consulta"],
+ ["2026-12-21","15:15","16:15","saude","Exames de sangue pendentes"],["2026-12-22","15:15","16:15","saude","Dermatologista: continuar o tratamento"],
+ ["2026-12-23","15:15","16:15","saude","Oftalmologista (se precisar) + lentes de contato"],["2026-12-24","15:15","16:15","saude","Endoscopia, se indicada"],
+ ["2026-12-25","15:15","16:15","saude","Comprar remédios + organizar pelas regras de entrada"],
+ ["2026-12-26","13:00","15:00","organizar","Separar roupas: rodada final"],["2026-12-27","13:00","14:30","organizar","Pesar tudo: mala extra ou correio?"],
+ ["2026-12-28","15:15","17:00","organizar","Montar a pasta de documentos de viagem"],["2026-12-29","15:15","16:15","organizar","Organizar bagagem de mão"],
+ ["2027-01-03","13:00","15:00","pessoal","Comprar cerâmicas e lembranças"],
+ ["2027-01-04","15:15","16:00","cancelar","Cancelar seguro residencial (fim: 17/1)"],["2027-01-05","15:15","16:15","cancelar","Cancelar internet + agendar retirada da fibra"],
+ ["2027-01-06","15:15","16:15","cancelar","Luz, gás, água e NHK: data final 17/1"],["2027-01-07","15:15","16:00","cancelar","Pagar multa de rescisão ¥99.000"],["2027-01-07","20:00","21:00","cancelar","Cancelar assinaturas desnecessárias"],
+ ["2027-01-08","15:15","16:30","organizar","Despachar caixas no Japan Post"],["2027-01-09","13:00","16:00","organizar","Descarte e limpeza pesada"],
+ ["2027-01-12","15:15","16:30","cancelar","Prefeitura: 転出届, 国保, pensão, impostos, My Number"],["2027-01-12","20:00","21:00","cancelar","Bancos: transferir o dinheiro"],
+ ["2027-01-13","15:15","16:00","cancelar","Mercari e PayPay: sacar saldo"],["2027-01-14","15:15","15:45","cancelar","Escola: retirar certificado, histórico e frequência"],
+ ["2027-01-15","15:15","17:00","organizar","Limpar e fotografar o apartamento + devolver equipamento da internet"],
+ ["2027-01-16","13:00","15:00","organizar","Pesar as 2 malas + backup final"],["2027-01-17","13:00","15:00","organizar","ENTREGA DO APARTAMENTO: vistoria e chaves (confirmar hora)"]
+];
+function plan(){
+  planV4();
+  if(S.plan>=5)return;
+  const t=today(),NEW=new Set(TPL5.map(r=>r[2]));
+  const OLD=new Set([...OLD2,...OLD3,...TPL.map(r=>r[2])].filter(x=>!NEW.has(x)));
+  S.items=S.items.filter(i=>!(OLD.has(i.t)&&!i.done)).map(i=>{
+    if(i.list==="organizar"){
+      if(i.cat==="Dublin")return{...i,list:"dublin",cat:"Chegada"};
+      if(i.cat==="Depois de sair")return{...i,list:"dublin",cat:"Pendências do Japão"};
+      const m={"Primeiro":"Apartamento","Saúde e documentos":"Saúde","Malas e envio":"Malas"}[i.cat];if(m)return{...i,cat:m}}
+    return i});
+  const have=new Set(S.items.map(i=>i.t));let n=0;
+  for(const[l,g,tt,due,off,note]of TPL5)if(!have.has(tt))S.items.push({id:uid(),t:tt,list:l,cat:g,off,note,due:due||(off!==null&&S.moveDate?add(S.moveDate,off):""),price:"",done:false,created:Date.now()+n++});
+  const OLDW=new Set(["Separar em 4 pilhas: começar pelas roupas","Pesquisar passagens (depois de 17/1, com bagagem)","Contar à escola (Kuwahara-sensei + secretaria)","Separar: livros","Ler o contrato e avisar a imobiliária","Anytime Fitness: pedir cancelamento (fim de jan.)","Pesquisar moradia em Dublin","Separar: papéis","Comprar a passagem ✈","Comparar moradias em Dublin (custo total)","Separar: komono","Decidir e reservar moradia em Dublin","Anunciar itens grandes (Mercari / Jimoty)","Reservar coleta de lixo grande (粗大ごみ)","Descanso","Planejar a próxima semana","Pesquisar passagens (datas e preços)","Responder compradores","Fotografar e anunciar coisas para vender","Fazer a lista de tudo que precisa cancelar","Separar: vender / doar / levar / jogar fora","Ler o contrato: prazo do aviso de saída","Avisar a imobiliária da saída","Agendar coleta de lixo grande (粗大ごみ)","Anunciar mais itens","Pedir cancelamento de luz, gás e água","Cancelar internet e NHK","Cancelar assinaturas e apps","Entregar vendidos / loja de usados"]);
+  S.events=S.events.filter(e=>!(e.rep&&e.t==="Academia")&&!(OLDW.has(e.t)&&!e.done&&!(e.rep&&e.rep.length)&&e.date>=t));
+  S.events.push({id:uid(),t:"Academia",cat:"academia",date:t,until:"2027-01-16",s:"16:30",e:"17:30",rep:[1,2,3,4]},
+    {id:uid(),t:"Academia",cat:"academia",date:t,until:"2027-01-16",s:"10:00",e:"11:00",rep:[6,0]},
+    {id:uid(),t:"Pesquisa de quartos em Dublin (até €1.000)",cat:"pessoal",date:t,until:"2027-01-31",s:"21:30",e:"21:45",rep:[0,1,2,3,4,5,6]});
+  for(const[d,s0,e0,c,tt]of W5)if(d>=t)S.events.push({id:uid(),t:tt,cat:c,date:d,s:s0,e:e0,rep:null,done:false});
+  S.plan=5;persist();
+}
+
+const occ=d=>S.events.filter(e=>e.rep&&e.rep.length?(e.rep.includes(P(d).getDay())&&d>=e.date&&(!e.until||d<=e.until)&&!(e.skip||[]).includes(d)):e.date===d).sort((a,b)=>mins(a.s)-mins(b.s));
 const hasStuff=d=>occ(d).some(e=>!e.rep)||S.items.some(i=>i.due===d&&!i.done);
 
 const DRG='<path d="M-30 4 C-20 0 -5 -2 8 -2 C14 -3 18 -6 22 -9 L27 -7 L32 -8 L28 -3 C22 0 16 2 10 4 C0 7 -14 8 -30 4Z M-30 4 C-40 2 -46 10 -58 5 L-52 3 C-44 6 -38 0 -30 1Z M-4 -1 C-10 -20 -22 -34 -36 -40 C-31 -31 -31 -27 -27 -23 C-35 -25 -41 -23 -46 -18 C-37 -16 -31 -12 -27 -8 C-31 -6 -33 -3 -33 1Z M3 -2 C5 -16 13 -28 24 -35 C19 -25 19 -18 15 -11Z M-12 6 L-16 12 M2 4 L0 10" />';
@@ -420,7 +571,7 @@ function listHTML(k){
   if(L.price&&arr.length){const s=fn=>arr.filter(fn).reduce((a,i)=>a+Number(i.price||0),0);
     h+=k==="vender"?`<div class="tot"><span>Já vendido</span><b class="price">${yen(s(i=>i.done))}</b></div><div class="tot"><span>Ainda à venda</span><span class="price">${yen(s(i=>!i.done))}</span></div>`
       :`<div class="tot"><span>Falta comprar</span><b class="price">${yen(s(i=>!i.done))}</b></div>`}
-  h+=`</div>${k==="cancelar"||k==="organizar"?`<p class="note">Prazos e regras mudam de cidade para cidade: confirme na prefeitura e no seu contrato.${S.moveDate?"":" Coloque a data do voo (botão no topo) para as tarefas ganharem prazo."}</p>`:""}</div>`;
+  h+=`</div>${k==="dublin"?`<p class="note">${S.moveDate?"Os prazos contam a partir da data do voo.":"Coloque a data do voo (botão no topo) e estes itens ganham prazo sozinhos."}</p>`:k==="cancelar"||k==="organizar"?`<p class="note">Prazos e regras mudam de cidade para cidade: confirme na prefeitura e no seu contrato.${S.moveDate?"":" Coloque a data do voo (botão no topo) para as tarefas ganharem prazo."}</p>`:""}</div>`;
   return h}
 
 function render(){
@@ -473,7 +624,7 @@ $("main").addEventListener("click",e=>{
   if(day){const fromMini=!!day.closest(".mini");sel=day.dataset.day;mon=sel.slice(0,7);render();if(fromMini)document.querySelector(".cg .panel")?.scrollIntoView({behavior:"smooth",block:"start"});return}
   if(ev){openEv(S.events.find(x=>x.id===ev.dataset.ev),ev.dataset.d);return}
   if(ck){const i=S.items.find(x=>x.id===ck.dataset.ck);i.done=!i.done;i.doneAt=i.done?today():"";persist();render();return}
-  if(sch){const i=S.items.find(x=>x.id===sch.dataset.sch);const c={vender:"vender",cancelar:"cancelar",organizar:"organizar"}[i.list]||"pessoal";
+  if(sch){const i=S.items.find(x=>x.id===sch.dataset.sch);const c={vender:"vender",cancelar:"cancelar",organizar:i.cat==="Saúde"?"saude":"organizar"}[i.list]||"pessoal";
     openEv(null,i.due&&i.due>=today()?i.due:sel,{t:i.t,cat:c});return}
   if(del){const snap=S.items.map(x=>({...x}));const i=S.items.find(x=>x.id===del.dataset.del);S.items=S.items.filter(x=>x!==i);persist();render();toast("Apagado: "+i.t,()=>{S.items=snap});return}
   if(g){grpF[tab]=g.dataset.g;render();return}
