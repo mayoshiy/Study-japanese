@@ -499,7 +499,7 @@ function planV5(){
 /* v6: férias da escola, sexta com psicóloga e canto, rotina da casa */
 function plan(){
   planV5();
-  if(S.plan>=6){planV7();planV8();return planV9()}
+  if(S.plan>=6){planV7();planV8();planV9();return planV10()}
   const t=today(),br=[];
   for(let d="2026-12-23";d<="2027-01-11";d=add(d,1)){const w=P(d).getDay();if(w>=1&&w<=5)br.push(d)}
   for(const e of S.events)if(e.cat==="aula"&&e.rep&&e.rep.length)e.skip=[...new Set([...(e.skip||[]),...br])];
@@ -535,7 +535,7 @@ function planV8(){
 /* v9: domingo 6/12 só passagem + Canva; o resto vai para outros dias */
 function planV9(){
   if(S.plan>=9)return;S.plan=9;
-  const d="2026-12-06";if(today()>d)return persist();
+  const d="2026-12-06";if(today()>d){planV10();return persist()}
   S.events=S.events.filter(e=>!(!e.rep&&e.date===d&&!e.done&&(e.t==="Limpar o quarto"||e.t==="Limpar o banheiro")));
   for(const e of S.events){
     if(!e.rep&&e.date===d&&!e.done){
@@ -545,6 +545,20 @@ function planV9(){
     if(e.rep&&e.t.startsWith("Pesquisa de quartos"))e.skip=[...new Set([...(e.skip||[]),d])];
     if(e.rep&&e.t==="Organizar a casa")e.skip=[...new Set([...(e.skip||[]),"2026-12-07"])];
     if(e.rep&&e.t==="Limpar a casa")e.t="Limpar a casa (banheiro + quarto)"}
+  planV10();persist();
+}
+/* v10: passagem comprada! e-mails para a Canva e para o Alejandro (IH Dublin), brownie */
+function planV10(){
+  if(S.plan>=10)return;S.plan=10;
+  const d="2026-12-06",t=today();
+  for(const i of S.items)if(!i.done&&(i.t.startsWith("Comprar a passagem")||i.t==="Pesquisar passagem Tóquio → Dublin")){i.done=true;i.doneAt=d}
+  S.events=S.events.filter(e=>!(!e.rep&&!e.done&&e.date>d&&(e.t==="Comprar a passagem ✈"||e.t==="Comparar voos com as datas confirmadas")));
+  for(const e of S.events)if(!e.rep){
+    if(e.date===d&&(e.t.startsWith("Pesquisar voos")||e.t.startsWith("Quarto em Dublin")))e.done=true;
+    if(e.t==="Pagar a Yugo + reservar transfer do aeroporto")e.t="Pagar a Yugo + transfer (se a IH não for buscar)"}
+  if(t<=d&&!S.events.some(e=>e.t.startsWith("Brownie")))S.events.push({id:uid(),t:"Brownie 🍫",cat:"pessoal",date:d,s:"19:30",e:"21:00",rep:null,done:false});
+  const T="Ver respostas: Canva (datas do quarto) e Alejandro (buscar no aeroporto)";
+  if(!S.items.some(i=>i.t===T))S.items.push({id:uid(),t:T,list:"organizar",cat:"Passagem e estadia",due:"2026-12-09",note:"E-mails enviados em 6/12, depois de comprar a passagem.",price:"",done:false,created:Date.now()});
   persist();
 }
 const occ=d=>S.events.filter(e=>e.rep&&e.rep.length?(e.rep.includes(P(d).getDay())&&d>=e.date&&(!e.until||d<=e.until)&&!(e.skip||[]).includes(d)):e.date===d).sort((a,b)=>mins(a.s)-mins(b.s));
@@ -609,7 +623,7 @@ function calHTML(){
 
 function semanaHTML(){
   const t=today(),open=S.items.filter(i=>!i.done).length,tk=S.items.find(i=>i.t.startsWith("Comprar a passagem"));
-  const lead=tk&&!tk.done?`Entrega do apartamento: <mark>17 de janeiro</mark>.<br>Primeiro passo: comprar a passagem.`:S.moveDate?`Faltam <mark>${Math.max(0,Math.round((P(S.moveDate)-P(t))/864e5))} dias</mark> para o voo.<br>Uma coisa de cada vez.`:`Uma coisa de cada vez.`;
+  const lead=tk&&!tk.done?`Entrega do apartamento: <mark>17 de janeiro</mark>.<br>Primeiro passo: comprar a passagem.`:tk&&!S.moveDate?`Passagem comprada ✈ Entrega do apto: <mark>17 de janeiro</mark>.<br>Toque em “voo?” no topo e coloque a data.`:S.moveDate?`Faltam <mark>${Math.max(0,Math.round((P(S.moveDate)-P(t))/864e5))} dias</mark> para o voo.<br>Uma coisa de cada vez.`:`Uma coisa de cada vez.`;
   return`<section class="art"><h1>${esc(MES(sel)).toUpperCase()}</h1><div class="cnt">${open} pendentes · ${S.items.filter(i=>i.done).length} feitas</div><div class="lead">${lead}</div></section>
    <div class="cg">${monthHTML()}${calHTML()}${tempoHTML()}</div>`}
 
