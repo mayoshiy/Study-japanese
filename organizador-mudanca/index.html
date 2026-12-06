@@ -474,7 +474,7 @@ const W5=[
  ["2027-01-15","15:15","17:00","organizar","Limpar e fotografar o apartamento + devolver equipamento da internet"],
  ["2027-01-16","13:00","15:00","organizar","Pesar as 2 malas + backup final"],["2027-01-17","13:00","15:00","organizar","ENTREGA DO APARTAMENTO: vistoria e chaves (confirmar hora)"]
 ];
-function plan(){
+function planV5(){
   planV4();
   if(S.plan>=5)return;
   const t=today(),NEW=new Set(TPL5.map(r=>r[2]));
@@ -496,6 +496,23 @@ function plan(){
   S.plan=5;persist();
 }
 
+/* v6: férias da escola, sexta com psicóloga e canto, rotina da casa */
+function plan(){
+  planV5();
+  if(S.plan>=6)return;
+  const t=today(),br=[];
+  for(let d="2026-12-23";d<="2027-01-11";d=add(d,1)){const w=P(d).getDay();if(w>=1&&w<=5)br.push(d)}
+  for(const e of S.events)if(e.cat==="aula"&&e.rep&&e.rep.length)e.skip=[...new Set([...(e.skip||[]),...br])];
+  for(const e of S.events)if(e.rep&&e.t.startsWith("Pesquisa de quartos"))e.rep=e.rep.filter(x=>x!==5);
+  const mv={"Backup do MacBook, iPad e iPhone":["2026-12-19","17:00","18:00"],"Ver hospedagem temporária em Tóquio (se precisar)":["2026-12-11","16:20","17:00"]};
+  for(const e of S.events)if(!e.rep&&mv[e.t]&&!e.done&&e.date>=t)[e.date,e.s,e.e]=mv[e.t];
+  const R=(tt,cat,s0,e0,rep)=>{if(!S.events.some(e=>e.t===tt&&e.rep))S.events.push({id:uid(),t:tt,cat,date:t,until:"2027-01-16",s:s0,e:e0,rep})};
+  R("Psicóloga","saude","20:00","21:00",[5]);R("Aula de canto","pessoal","21:00","22:00",[5]);
+  R("Lavar roupa + arrumar a casa","organizar","17:00","18:30",[5]);
+  R("Organizar a casa","organizar","18:00","18:30",[0,1,2,3,4,6]);
+  R("Limpar a casa","organizar","11:30","12:30",[6,0]);
+  S.plan=6;persist();
+}
 const occ=d=>S.events.filter(e=>e.rep&&e.rep.length?(e.rep.includes(P(d).getDay())&&d>=e.date&&(!e.until||d<=e.until)&&!(e.skip||[]).includes(d)):e.date===d).sort((a,b)=>mins(a.s)-mins(b.s));
 const hasStuff=d=>occ(d).some(e=>!e.rep)||S.items.some(i=>i.due===d&&!i.done);
 
