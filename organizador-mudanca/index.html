@@ -499,7 +499,7 @@ function planV5(){
 /* v6: férias da escola, sexta com psicóloga e canto, rotina da casa */
 function plan(){
   planV5();
-  if(S.plan>=6)return planV7();
+  if(S.plan>=6){planV7();return planV8()}
   const t=today(),br=[];
   for(let d="2026-12-23";d<="2027-01-11";d=add(d,1)){const w=P(d).getDay();if(w>=1&&w<=5)br.push(d)}
   for(const e of S.events)if(e.cat==="aula"&&e.rep&&e.rep.length)e.skip=[...new Set([...(e.skip||[]),...br])];
@@ -519,7 +519,18 @@ function planV7(){
   const mv={"Fotografar e anunciar móveis e eletro (Mercari / Jimoty)":["2026-12-13","14:30","16:00"],"Separar cerâmicas, hanten, pijamas e tenugui":["2026-12-12","16:30","17:30"]};
   for(const e of S.events)if(!e.rep&&mv[e.t]&&!e.done&&e.date>="2026-12-12")[e.date,e.s,e.e]=mv[e.t];
   if(!S.events.some(e=>e.t.startsWith("Kappabashi")))S.events.push({id:uid(),t:"Kappabashi: utensílios e cerâmicas",cat:"pessoal",date:"2026-12-12",s:"13:00",e:"16:00",rep:null,done:false});
-  S.plan=7;persist();
+  S.plan=7;planV8();persist();
+}
+/* v8: domingo 6/12 — tarefa da escola, banheiro, quarto e quarto em Dublin */
+function planV8(){
+  if(S.plan>=8)return;S.plan=8;
+  const d="2026-12-06";if(today()>d)return persist();
+  for(const e of S.events){
+    if(!e.rep&&e.date===d&&e.t.startsWith("Separar roupas")&&!e.done){e.s="15:30";e.e="16:30"}
+    if(e.rep&&(e.t==="Organizar a casa"||e.t==="Limpar a casa"))e.skip=[...new Set([...(e.skip||[]),d])]}
+  for(const[s0,e0,c,tt]of[["14:30","15:30","aula","Tarefa da escola para amanhã"],["16:30","17:30","organizar","Limpar o quarto"],["17:30","18:15","organizar","Limpar o banheiro"],["20:00","20:45","pessoal","Quarto em Dublin: perguntar datas e regras de mudança"]])
+    if(!S.events.some(e=>e.t===tt&&e.date===d))S.events.push({id:uid(),t:tt,cat:c,date:d,s:s0,e:e0,rep:null,done:false});
+  persist();
 }
 const occ=d=>S.events.filter(e=>e.rep&&e.rep.length?(e.rep.includes(P(d).getDay())&&d>=e.date&&(!e.until||d<=e.until)&&!(e.skip||[]).includes(d)):e.date===d).sort((a,b)=>mins(a.s)-mins(b.s));
 const hasStuff=d=>occ(d).some(e=>!e.rep)||S.items.some(i=>i.due===d&&!i.done);
