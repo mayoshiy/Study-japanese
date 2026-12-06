@@ -499,7 +499,7 @@ function planV5(){
 /* v6: férias da escola, sexta com psicóloga e canto, rotina da casa */
 function plan(){
   planV5();
-  if(S.plan>=6)return;
+  if(S.plan>=6)return planV7();
   const t=today(),br=[];
   for(let d="2026-12-23";d<="2027-01-11";d=add(d,1)){const w=P(d).getDay();if(w>=1&&w<=5)br.push(d)}
   for(const e of S.events)if(e.cat==="aula"&&e.rep&&e.rep.length)e.skip=[...new Set([...(e.skip||[]),...br])];
@@ -511,7 +511,15 @@ function plan(){
   R("Lavar roupa + arrumar a casa","organizar","17:00","18:30",[5]);
   R("Organizar a casa","organizar","18:00","18:30",[0,1,2,3,4,6]);
   R("Limpar a casa","organizar","11:30","12:30",[6,0]);
-  S.plan=6;persist();
+  S.plan=6;planV7();persist();
+}
+/* v7: Kappabashi no sábado 12/12 */
+function planV7(){
+  if(S.plan>=7)return;
+  const mv={"Fotografar e anunciar móveis e eletro (Mercari / Jimoty)":["2026-12-13","14:30","16:00"],"Separar cerâmicas, hanten, pijamas e tenugui":["2026-12-12","16:30","17:30"]};
+  for(const e of S.events)if(!e.rep&&mv[e.t]&&!e.done&&e.date>="2026-12-12")[e.date,e.s,e.e]=mv[e.t];
+  if(!S.events.some(e=>e.t.startsWith("Kappabashi")))S.events.push({id:uid(),t:"Kappabashi: utensílios e cerâmicas",cat:"pessoal",date:"2026-12-12",s:"13:00",e:"16:00",rep:null,done:false});
+  S.plan=7;persist();
 }
 const occ=d=>S.events.filter(e=>e.rep&&e.rep.length?(e.rep.includes(P(d).getDay())&&d>=e.date&&(!e.until||d<=e.until)&&!(e.skip||[]).includes(d)):e.date===d).sort((a,b)=>mins(a.s)-mins(b.s));
 const hasStuff=d=>occ(d).some(e=>!e.rep)||S.items.some(i=>i.due===d&&!i.done);
