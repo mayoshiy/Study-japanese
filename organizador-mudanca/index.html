@@ -604,7 +604,7 @@ function rowHTML(i,small){const t=today(),late=i.due&&i.due<t&&!i.done;
   const meta=[small?LISTS[i.list]?.n:"",i.due?(late?"atrasada · ":"")+fmtD(i.due):""].filter(Boolean).join(" · ");
   return`<li class="${i.done?"done":""}" data-id="${esc(i.id)}"><button class="ck" data-ck="${esc(i.id)}" aria-label="${i.done?"Desmarcar":"Concluir"}"></button>
    <span class="tt">${esc(i.t)}${meta?`<small class="${late?"late":""}">${esc(meta)}</small>`:""}${i.note&&!small?`<small class="nt">${esc(i.note)}</small>`:""}</span>
-   ${i.price&&!small?`<span class="price">${yen(i.price)}</span>`:""}<button class="sm" data-sch="${esc(i.id)}" aria-label="Agendar" title="Agendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M12 13v4M10 15h4"/></svg></button>${small?"":`<button class="x" data-del="${esc(i.id)}" aria-label="Apagar">×</button><span class="hd" data-hd="${esc(i.id)}" aria-hidden="true"></span>`}</li>`}
+   ${i.price&&!small?`<span class="price">${yen(i.price)}</span>`:""}<button class="sm" data-sch="${esc(i.id)}" aria-label="Agendar" title="Agendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M12 13v4M10 15h4"/></svg></button><button class="x" data-del="${esc(i.id)}" aria-label="Apagar">×</button>${small?"":`<span class="hd" data-hd="${esc(i.id)}" aria-hidden="true"></span>`}</li>`}
 
 function monthHTML(){
   const t=today(),m=P(mon+"-01"),start=add(ymd(m),-((m.getDay()+6)%7));
@@ -686,7 +686,7 @@ function tudoHTML(){
   const okF=x=>f==="todas"||(f==="pend"?!dn(x):dn(x));
   const B=[["Atrasadas",x=>x.d&&x.d<t&&!dn(x)],["Hoje",x=>x.d===t],["Amanhã",x=>x.d===add(t,1)],["Esta semana",x=>x.d>add(t,1)&&x.d<=wkEnd],["Próxima semana",x=>x.d>wkEnd&&x.d<=nxEnd],["Mais para frente",x=>x.d>nxEnd],["Feitas antes",x=>x.d&&x.d<t&&dn(x)],["Sem data",x=>!x.d]];
   const row=x=>{if(x.k==="i")return rowHTML(x.o,true);const e=x.o,c=CAT[e.cat]||CAT.pessoal;
-    return`<li class="${e.done?"done":""}"><button class="ck" data-evck="${esc(e.id)}" aria-label="${e.done?"Desmarcar":"Concluir"}"></button><span class="tt">${esc(e.t)}<small>${esc(c[0])} · ${esc(fmtD(e.date))} ${esc(e.s)}</small></span></li>`};
+    return`<li class="${e.done?"done":""}"><button class="ck" data-evck="${esc(e.id)}" aria-label="${e.done?"Desmarcar":"Concluir"}"></button><span class="tt">${esc(e.t)}<small>${esc(c[0])} · ${esc(fmtD(e.date))} ${esc(e.s)}</small></span><button class="x" data-evdel="${esc(e.id)}" aria-label="Apagar">×</button></li>`};
   let h=`<div class="lp"><section class="art l"><h1>Tudo</h1></section><div class="lbody"><div class="lsub">tudo o que você tem que fazer, por data</div>
    <div class="fl"><div class="chips" role="group" aria-label="Filtro">${[["todas","Todas",cnt[0]],["pend","Pendentes",cnt[1]],["feitas","Concluídas",cnt[2]]].map(([v,n,c])=>`<button data-f="${v}" aria-pressed="${v===f}">${n}<em>${c}</em></button>`).join("")}</div></div>`;
   let any=false;
@@ -757,6 +757,7 @@ $("main").addEventListener("click",e=>{
   const q=s=>e.target.closest(s),day=q("[data-day]"),ev=q("[data-ev]"),ck=q("[data-ck]"),sch=q("[data-sch]"),del=q("[data-del]"),g=q("[data-g]"),m=q("[data-m]"),id=e.target.id;
   if(day){const fromMini=!!day.closest(".mini");sel=day.dataset.day;mon=sel.slice(0,7);render();if(fromMini)document.querySelector(".cg .cal-p")?.scrollIntoView({behavior:"smooth",block:"start"});return}
   if(ev){openEv(S.events.find(x=>x.id===ev.dataset.ev),ev.dataset.d);return}
+  const edl=q("[data-evdel]");if(edl){const snap=JSON.parse(JSON.stringify(S.events)),x=S.events.find(y=>y.id===edl.dataset.evdel);S.events=S.events.filter(y=>y!==x);persist();render();toast("Apagado: "+x.t,()=>{S.events=snap});return}
   const eck=q("[data-evck]");if(eck){const x=S.events.find(y=>y.id===eck.dataset.evck);x.done=!x.done;persist();render();return}
   if(ck){const i=S.items.find(x=>x.id===ck.dataset.ck);i.done=!i.done;i.doneAt=i.done?today():"";persist();render();return}
   if(sch){const i=S.items.find(x=>x.id===sch.dataset.sch);const c={vender:"vender",cancelar:"cancelar",organizar:i.cat==="Saúde"?"saude":"organizar"}[i.list]||"pessoal";
