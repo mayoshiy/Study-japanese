@@ -499,7 +499,7 @@ function planV5(){
 /* v6: férias da escola, sexta com psicóloga e canto, rotina da casa */
 function plan(){
   planV5();
-  if(S.plan>=6){planV7();planV8();planV9();planV10();return planV11()}
+  if(S.plan>=6){planV7();planV8();planV9();planV10();planV11();return planV12()}
   const t=today(),br=[];
   for(let d="2026-12-23";d<="2027-01-11";d=add(d,1)){const w=P(d).getDay();if(w>=1&&w<=5)br.push(d)}
   for(const e of S.events)if(e.cat==="aula"&&e.rep&&e.rep.length)e.skip=[...new Set([...(e.skip||[]),...br])];
@@ -566,6 +566,15 @@ function planV11(){
   if(S.plan>=11)return;S.plan=11;
   for(const i of S.items)if(!i.done&&i.due&&i.due<="2026-12-06"&&(i.t.startsWith("Separar tudo em 4 pilhas")||i.t.startsWith("Separar roupas para levar")))i.due="2026-12-07";
   for(const e of S.events)if(!e.rep&&!e.done&&e.t.startsWith("Separar roupas: levar / vender")&&e.date<="2026-12-07"){e.date="2026-12-07";e.s="18:00";e.e="19:00";e.t="Separar roupas + 4 pilhas (vender / mala / correio / doar)"}
+  planV12();persist();
+}
+/* v12: apresentação em inglês na segunda 14/12 */
+function planV12(){
+  if(S.plan>=12)return;S.plan=12;
+  const T="Apresentação em inglês (até 3 min)";
+  if(!S.items.some(i=>i.t===T))S.items.push({id:uid(),t:T,list:"organizar",cat:"A definir",due:"2026-12-14",note:"Tema livre, precisa ser interessante. Roteiro pronto no chat com o Claude: “From Tokyo to Dublin in 40 days”.",price:"",done:false,created:Date.now()});
+  for(const[d,s0,e0,tt]of[["2026-12-09","18:30","19:30","Apresentação: ler o roteiro e adaptar com as suas palavras"],["2026-12-10","18:30","19:15","Apresentação: fotos/slides + cartões com palavras-chave"],["2026-12-12","18:30","19:15","Apresentação: ensaiar 3× com cronômetro"],["2026-12-13","17:00","17:30","Apresentação: ensaio final"]])
+    if(!S.events.some(e=>e.t===tt))S.events.push({id:uid(),t:tt,cat:"aula",date:d,s:s0,e:e0,rep:null,done:false});
   persist();
 }
 const occ=d=>S.events.filter(e=>e.rep&&e.rep.length?(e.rep.includes(P(d).getDay())&&d>=e.date&&(!e.until||d<=e.until)&&!(e.skip||[]).includes(d)):e.date===d).sort((a,b)=>mins(a.s)-mins(b.s));
