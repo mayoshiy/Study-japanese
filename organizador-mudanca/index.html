@@ -499,7 +499,7 @@ function planV5(){
 /* v6: férias da escola, sexta com psicóloga e canto, rotina da casa */
 function plan(){
   planV5();
-  if(S.plan>=6){planV7();planV8();planV9();planV10();planV11();return planV12()}
+  if(S.plan>=6){planV7();planV8();planV9();planV10();planV11();planV12();return planV13()}
   const t=today(),br=[];
   for(let d="2026-12-23";d<="2027-01-11";d=add(d,1)){const w=P(d).getDay();if(w>=1&&w<=5)br.push(d)}
   for(const e of S.events)if(e.cat==="aula"&&e.rep&&e.rep.length)e.skip=[...new Set([...(e.skip||[]),...br])];
@@ -575,6 +575,16 @@ function planV12(){
   if(!S.items.some(i=>i.t===T))S.items.push({id:uid(),t:T,list:"organizar",cat:"A definir",due:"2026-12-14",note:"Tema livre, precisa ser interessante. Roteiro pronto no chat com o Claude: “From Tokyo to Dublin in 40 days”.",price:"",done:false,created:Date.now()});
   for(const[d,s0,e0,tt]of[["2026-12-09","18:30","19:30","Apresentação: ler o roteiro e adaptar com as suas palavras"],["2026-12-10","18:30","19:15","Apresentação: fotos/slides + cartões com palavras-chave"],["2026-12-12","18:30","19:15","Apresentação: ensaiar 3× com cronômetro"],["2026-12-13","17:00","17:30","Apresentação: ensaio final"]])
     if(!S.events.some(e=>e.t===tt))S.events.push({id:uid(),t:tt,cat:"aula",date:d,s:s0,e:e0,rep:null,done:false});
+  planV13();persist();
+}
+/* v13: pesquisa de manhã antes da aula; apresentação pronta até sábado 12/12 */
+function planV13(){
+  if(S.plan>=13)return;S.plan=13;
+  S.events=S.events.filter(e=>!(!e.rep&&!e.done&&e.t.startsWith("Apresentação:")));
+  for(const[d,s0,e0,tt]of[["2026-12-08","07:45","08:30","Apresentação: pesquisar (Dublin, Irlanda, fotos da mudança)"],["2026-12-09","07:45","08:30","Apresentação: adaptar o roteiro com as suas palavras"],["2026-12-10","07:45","08:30","Apresentação: escolher fotos / montar slides"],["2026-12-11","07:45","08:30","Apresentação: cartões com palavras-chave + 1º ensaio"],["2026-12-12","18:30","19:15","Apresentação: ensaiar 3× com cronômetro (fica pronta hoje)"]])
+    S.events.push({id:uid(),t:tt,cat:"aula",date:d,s:s0,e:e0,rep:null,done:false});
+  const T="Apresentação pronta (roteiro, fotos e ensaio)";
+  if(!S.items.some(i=>i.t===T))S.items.push({id:uid(),t:T,list:"organizar",cat:"A definir",due:"2026-12-12",note:"Domingo 13/12 fica livre. Apresentação na segunda 14/12.",price:"",done:false,created:Date.now()});
   persist();
 }
 const occ=d=>S.events.filter(e=>e.rep&&e.rep.length?(e.rep.includes(P(d).getDay())&&d>=e.date&&(!e.until||d<=e.until)&&!(e.skip||[]).includes(d)):e.date===d).sort((a,b)=>mins(a.s)-mins(b.s));
