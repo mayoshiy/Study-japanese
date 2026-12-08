@@ -66,7 +66,8 @@ mark{background:none;color:var(--pink);text-decoration:underline;text-decoration
 .dayl h3 small,.fr h3 small{font-size:15px;color:var(--mut);font-weight:400}
 .evr .dot{width:11px;height:11px;transform:rotate(45deg);border-radius:2px;background:var(--c);flex:none;margin:0 6px}
 .evr .tm{font-size:14px;color:var(--mut);flex:none;white-space:nowrap;width:86px}
-.evb{flex:1;border:0;background:transparent;text-align:left;padding:6px 0;font-size:17px;color:var(--ink)}
+.evb{flex:1;border:0;background:transparent;text-align:left;padding:4px 0;font-size:17.5px;color:var(--ink);line-height:1.3}
+.evb small{display:block;font-size:13px;color:var(--mut)}.evb.dn small{text-decoration:none}
 .evb.dn{text-decoration:line-through;color:var(--mut)}
 .hours div{height:50px;font-size:12px;color:var(--mut);transform:translateY(-8px);padding-right:6px;text-align:right}
 .col{position:relative;border-left:1px solid var(--line);background:repeating-linear-gradient(to bottom,rgba(201,154,85,.35) 0 1px,transparent 1px 50px);cursor:copy}
@@ -100,7 +101,7 @@ mark{background:none;color:var(--pink);text-decoration:underline;text-decoration
 .rows{list-style:none;margin:0;padding:0}
 .rows li{display:flex;align-items:center;gap:10px;padding:8px 4px;border-top:1px solid var(--line);min-height:50px;background:var(--pap)}
 .rows li:first-child{border-top:0}
-.ck{flex:none;width:30px;height:30px;border:0;padding:0;background:url(img/ck.png) center/100% no-repeat}
+.ck{flex:none;width:44px;height:44px;margin:-7px -4px -7px -7px;border:0;padding:0;background:url(img/ck.png) center/30px no-repeat;touch-action:manipulation}
 .done .ck{background-image:url(img/ckok.png)}
 .done .tt{text-decoration:line-through;color:var(--mut)}
 .tt{flex:1;overflow-wrap:anywhere;font-size:17.5px;color:var(--ink)}
@@ -654,7 +655,7 @@ function dayHTML(){
   const all=[...late,...S.items.filter(i=>i.due===sel).sort((a,b)=>a.done-b.done)];
   const ev=mode==="semana"?occ(sel):[];
   const nm=sel===t?"Hoje":P(sel).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"short"}).replace(".","").replace(/^./,c=>c.toUpperCase());
-  const evs=ev.map(e=>`<li class="evr"><span class="dot" style="--c:${(CAT[e.cat]||CAT.pessoal)[1]}"></span><span class="tm">${esc(e.s)}–${esc(e.e)}</span><button class="evb ${isDone(e,sel)?"dn":""}" data-ev="${esc(e.id)}" data-d="${sel}">${isDone(e,sel)?"✓ ":""}${esc(e.t)}</button><button class="sm" data-edit="${esc(e.id)}" data-d="${sel}" aria-label="Editar, mover ou apagar">✎</button></li>`).join("");
+  const evs=ev.map(e=>`<li class="evr ${isDone(e,sel)?"done":""}"><button class="ck" data-ev="${esc(e.id)}" data-d="${sel}" aria-label="${isDone(e,sel)?"Desmarcar":"Concluir"}" style="--c:${(CAT[e.cat]||CAT.pessoal)[1]}"></button><button class="evb ${isDone(e,sel)?"dn":""}" data-ev="${esc(e.id)}" data-d="${sel}">${esc(e.t)}<small>${esc(e.s)}–${esc(e.e)} · ${esc((CAT[e.cat]||CAT.pessoal)[0])}</small></button><button class="sm" data-edit="${esc(e.id)}" data-d="${sel}" aria-label="Editar, mover ou apagar">✎</button></li>`).join("");
   return`<div class="dayl"><h3>${esc(nm)}<small>${all.filter(i=>!i.done).length} tarefa(s)${ev.length?` · ${ev.length} compromisso(s)`:""}</small></h3>
    <ul class="rows">${evs}${all.map(i=>rowHTML(i,true)).join("")}${!all.length&&!ev.length?`<li class="muted">Nada marcado para este dia.</li>`:!all.length?`<li class="muted">Nenhuma tarefa com prazo neste dia.</li>`:""}</ul></div>`}
 
