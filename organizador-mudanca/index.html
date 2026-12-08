@@ -183,6 +183,9 @@ nav.bot em{position:absolute;top:0;left:calc(50% + 4px);font:600 12px "EB Garamo
 .sug button b{font-weight:600}.sug button span{color:var(--ink2);justify-self:end}
 .sug button small{grid-column:1/-1;color:var(--mut);font-size:13px}
 .sug button:active{background:var(--plum);color:#fff}
+.ev .ed{position:absolute;top:0;right:0;width:26px;height:22px;display:grid;place-items:center;font-size:13px;color:var(--ink2);opacity:.7}
+.ev.dn{opacity:.55}
+.ev{padding-right:24px!important}
 .ev{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .ev.lift{opacity:.35}.ev.ghost{opacity:.92;box-shadow:0 8px 20px rgba(40,28,56,.35);transform:scale(1.04)}
 .drop{outline:2px dashed var(--plum2);outline-offset:-2px}
@@ -651,7 +654,7 @@ function dayHTML(){
   const all=[...late,...S.items.filter(i=>i.due===sel).sort((a,b)=>a.done-b.done)];
   const ev=mode==="semana"?occ(sel):[];
   const nm=sel===t?"Hoje":P(sel).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"short"}).replace(".","").replace(/^./,c=>c.toUpperCase());
-  const evs=ev.map(e=>`<li class="evr"><span class="dot" style="--c:${(CAT[e.cat]||CAT.pessoal)[1]}"></span><span class="tm">${esc(e.s)}–${esc(e.e)}</span><button class="evb ${e.done?"dn":""}" data-ev="${esc(e.id)}" data-d="${sel}">${esc(e.t)}</button></li>`).join("");
+  const evs=ev.map(e=>`<li class="evr"><span class="dot" style="--c:${(CAT[e.cat]||CAT.pessoal)[1]}"></span><span class="tm">${esc(e.s)}–${esc(e.e)}</span><button class="evb ${isDone(e,sel)?"dn":""}" data-ev="${esc(e.id)}" data-d="${sel}">${isDone(e,sel)?"✓ ":""}${esc(e.t)}</button><button class="sm" data-edit="${esc(e.id)}" data-d="${sel}" aria-label="Editar, mover ou apagar">✎</button></li>`).join("");
   return`<div class="dayl"><h3>${esc(nm)}<small>${all.filter(i=>!i.done).length} tarefa(s)${ev.length?` · ${ev.length} compromisso(s)`:""}</small></h3>
    <ul class="rows">${evs}${all.map(i=>rowHTML(i,true)).join("")}${!all.length&&!ev.length?`<li class="muted">Nada marcado para este dia.</li>`:!all.length?`<li class="muted">Nenhuma tarefa com prazo neste dia.</li>`:""}</ul></div>`}
 
@@ -669,11 +672,11 @@ function calHTML(){
     const L=Math.max(1,ends.length);
     h+=`<div class="col ${d===t?"t ":""}${mode==="semana"&&d===sel?"s":""}" data-col="${d}" style="height:${(H1-H0)*HP}px">`;
     ev.forEach((e,i)=>{const c=CAT[e.cat]||CAT.pessoal,top=(Math.max(mins(e.s),H0*60)-H0*60)/60*HP,ht=Math.max(22,(Math.min(mins(e.e),H1*60)-Math.max(mins(e.s),H0*60))/60*HP-3);
-      h+=`<button class="ev ${e.done?"dn":""}" data-ev="${esc(e.id)}" data-d="${d}" style="--c:${c[1]};--f:${c[2]};top:${top+1}px;height:${ht}px;left:calc(${lane[i]/L*100}% + 3px);width:calc(${100/L}% - 6px)">${esc(e.t)}${ht>34?`<small>${esc(e.s)}–${esc(e.e)}</small>`:""}</button>`});
+      h+=`<button class="ev ${isDone(e,d)?"dn":""}" data-ev="${esc(e.id)}" data-d="${d}" style="--c:${c[1]};--f:${c[2]};top:${top+1}px;height:${ht}px;left:calc(${lane[i]/L*100}% + 3px);width:calc(${100/L}% - 6px)"><span class="ed" data-edit="${esc(e.id)}" data-d="${d}" aria-label="Editar">✎</span>${isDone(e,d)?"✓ ":""}${esc(e.t)}${ht>34?`<small>${esc(e.s)}–${esc(e.e)}</small>`:""}</button>`});
     if(d===t){const now=new Date(),nm=now.getHours()*60+now.getMinutes();if(nm>=H0*60&&nm<=H1*60)h+=`<div class="now" style="top:${(nm-H0*60)/60*HP}px"></div>`}
     h+=`</div>`}
   h+=`</div></div><div class="legend">${Object.values(CAT).map(([nm,c,f])=>`<span style="--c:${c};--f:${f}">${nm}</span>`).join("")}</div>
-   <p class="note">Toque num espaço vazio para criar. Toque num bloco para editar, mover, marcar feito ou apagar. Segure um bloco e arraste para outro dia ou horário.</p></div></div>`;
+   <p class="note">Toque num bloco para marcar como feito (toque de novo para desmarcar). No ✎ você edita, move ou apaga. Segure um bloco e arraste para outro dia. Toque num espaço vazio para criar.</p></div></div>`;
   return h}
 
 function semanaHTML(){
@@ -708,6 +711,10 @@ function listHTML(k){
 const MVI='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="13" height="14" rx="2"/><path d="M3.5 10h13M7.5 3.5v4M12.5 3.5v4M14 15.5h7M18.5 13l2.5 2.5-2.5 2.5"/></svg>';
 const catOf=i=>({vender:"vender",cancelar:"cancelar",organizar:i.cat==="Saúde"?"saude":"organizar"}[i.list]||"pessoal");
 const hm=m=>pad(Math.floor(m/60))+":"+pad(m%60);
+const isDone=(e,d)=>e.rep&&e.rep.length?(e.doneOn||[]).includes(d):!!e.done;
+function toggleEv(e,d,quiet){if(!e)return;const was=isDone(e,d);
+  if(e.rep&&e.rep.length)e.doneOn=was?(e.doneOn||[]).filter(x=>x!==d):[...(e.doneOn||[]),d];else{e.done=!was;syncDone(e)}
+  persist();render();if(!quiet)toast((was?"Desmarcado: ":"Feito ✓ ")+e.t,()=>{if(e.rep&&e.rep.length)e.doneOn=was?[...(e.doneOn||[]),d]:(e.doneOn||[]).filter(x=>x!==d);else{e.done=was;syncDone(e)}})}
 function syncDone(e){if(e.item){const it=S.items.find(x=>x.id===e.item);if(it){it.done=e.done;it.doneAt=e.done?today():""}}}
 function freeDays(dur,skipDate,exId){
   const t=today(),last=t<"2027-01-17"?"2027-01-16":add(t,60),c=[];
@@ -856,9 +863,10 @@ $("new").onclick=()=>openEv(null,sel);
 $("main").addEventListener("click",e=>{
   const q=s=>e.target.closest(s),day=q("[data-day]"),ev=q("[data-ev]"),ck=q("[data-ck]"),sch=q("[data-sch]"),del=q("[data-del]"),g=q("[data-g]"),m=q("[data-m]"),id=e.target.id;
   if(day){const fromMini=!!day.closest(".mini");sel=day.dataset.day;mon=sel.slice(0,7);render();if(fromMini)document.querySelector(".cg .cal-p")?.scrollIntoView({behavior:"smooth",block:"start"});return}
-  if(ev){if(noClick)return;openEv(S.events.find(x=>x.id===ev.dataset.ev),ev.dataset.d);return}
+  const edt=q("[data-edit]");if(edt){if(noClick)return;openEv(S.events.find(x=>x.id===edt.dataset.edit),edt.dataset.d);return}
+  if(ev){if(noClick)return;toggleEv(S.events.find(x=>x.id===ev.dataset.ev),ev.dataset.d);return}
   const edl=q("[data-evdel]");if(edl){const snap=JSON.parse(JSON.stringify(S.events)),x=S.events.find(y=>y.id===edl.dataset.evdel);S.events=S.events.filter(y=>y!==x);persist();render();toast("Apagado: "+x.t,()=>{S.events=snap});return}
-  const eck=q("[data-evck]");if(eck){const x=S.events.find(y=>y.id===eck.dataset.evck);x.done=!x.done;syncDone(x);persist();render();return}
+  const eck=q("[data-evck]");if(eck){const x=S.events.find(y=>y.id===eck.dataset.evck);toggleEv(x,x.date,true);return}
   const emv=q("[data-evmv]");if(emv){const x=S.events.find(y=>y.id===emv.dataset.evmv);openMove({ev:x,d:x.date});return}
   if(ck){const i=S.items.find(x=>x.id===ck.dataset.ck);i.done=!i.done;i.doneAt=i.done?today():"";for(const e of S.events)if(e.item===i.id&&!e.rep)e.done=i.done;persist();render();return}
   if(sch){openMove({it:S.items.find(x=>x.id===sch.dataset.sch)});return}
