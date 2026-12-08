@@ -171,6 +171,21 @@ nav.bot em{position:absolute;top:0;left:calc(50% + 4px);font:600 12px "EB Garamo
 .wd{display:flex;gap:4px}
 .wd button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;font-size:13px;padding:0}
 .wd button[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--plum)}
+.dropbar{position:fixed;left:8px;right:8px;top:8px;z-index:39;background:var(--pap);border:1.5px solid var(--gold);border-radius:16px;padding:8px;box-shadow:0 8px 24px rgba(40,28,56,.3);max-width:560px;margin:0 auto}
+.dropbar b{display:block;text-align:center;font-weight:500;font-size:15px;color:var(--ink2);margin-bottom:4px}
+.dropbar div{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dropbar span{display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:4px 0;font-size:11px;text-transform:uppercase;color:var(--mut);line-height:1.1}
+.dropbar span i{display:block;font-style:normal;font-size:19px;color:var(--ink)}
+.dropbar span.cur{border-color:var(--gold)}.dropbar span.past{opacity:.35}
+.dropbar span.drop{background:var(--plum2);color:#f0dcef;outline:0}.dropbar span.drop i{color:#fff}
+.sug{display:grid;gap:6px}
+.sug button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;text-align:left;border:1.5px solid var(--gold);background:#fff6ee;border-radius:14px;padding:8px 12px;min-height:52px}
+.sug button b{font-weight:600}.sug button span{color:var(--ink2);justify-self:end}
+.sug button small{grid-column:1/-1;color:var(--mut);font-size:13px}
+.sug button:active{background:var(--plum);color:#fff}
+.ev{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ev.lift{opacity:.35}.ev.ghost{opacity:.92;box-shadow:0 8px 20px rgba(40,28,56,.35);transform:scale(1.04)}
+.drop{outline:2px dashed var(--plum2);outline-offset:-2px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .acts .btn{flex:1 1 100%}
 .acts .gh2{flex:1;border:1px solid var(--line);background:transparent;border-radius:999px;min-height:44px;padding:0 12px}
@@ -218,11 +233,23 @@ nav.bot em{position:absolute;top:0;left:calc(50% + 4px);font:600 12px "EB Garamo
     <div class="acts">
       <button class="btn" type="submit">Salvar</button>
       <button class="gh2" type="button" id="edone">Feito ✓</button>
+      <button class="gh2" type="button" id="emov">Mover ↪</button>
       <button class="gh2" type="button" id="eskip">Pular este dia</button>
       <button class="del" type="button" id="edel">Apagar</button>
       <button class="gh2" type="button" id="ecan">Fechar</button>
     </div>
   </form>
+</div>
+<div class="ov" id="mov" role="dialog" aria-modal="true" aria-labelledby="mvtit">
+  <div class="sheet">
+    <h3 id="mvtit">Mover</h3>
+    <p class="muted" id="mvwhat"></p>
+    <label>Dias com tempo livre</label>
+    <div class="sug" id="mvsug"></div>
+    <label for="mvd">Ou escolha o dia</label>
+    <div class="two"><input type="date" id="mvd"><input type="time" id="mvs" step="900"></div>
+    <div class="acts"><button class="btn" type="button" id="mvok">Mover para este dia</button><button class="gh2" type="button" id="mvcan">Cancelar</button></div>
+  </div>
 </div>
 <div class="ov" id="dov" role="dialog" aria-modal="true" aria-labelledby="dtit">
   <div class="sheet">
@@ -604,7 +631,7 @@ function rowHTML(i,small){const t=today(),late=i.due&&i.due<t&&!i.done;
   const meta=[small?LISTS[i.list]?.n:"",i.due?(late?"atrasada · ":"")+fmtD(i.due):""].filter(Boolean).join(" · ");
   return`<li class="${i.done?"done":""}" data-id="${esc(i.id)}"><button class="ck" data-ck="${esc(i.id)}" aria-label="${i.done?"Desmarcar":"Concluir"}"></button>
    <span class="tt">${esc(i.t)}${meta?`<small class="${late?"late":""}">${esc(meta)}</small>`:""}${i.note&&!small?`<small class="nt">${esc(i.note)}</small>`:""}</span>
-   ${i.price&&!small?`<span class="price">${yen(i.price)}</span>`:""}<button class="sm" data-sch="${esc(i.id)}" aria-label="Agendar" title="Agendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M12 13v4M10 15h4"/></svg></button><button class="x" data-del="${esc(i.id)}" aria-label="Apagar">×</button>${small?"":`<span class="hd" data-hd="${esc(i.id)}" aria-hidden="true"></span>`}</li>`}
+   ${i.price&&!small?`<span class="price">${yen(i.price)}</span>`:""}<button class="sm" data-sch="${esc(i.id)}" aria-label="Mover ou agendar" title="Mover ou agendar">${MVI}</button><button class="x" data-del="${esc(i.id)}" aria-label="Apagar">×</button>${small?"":`<span class="hd" data-hd="${esc(i.id)}" aria-hidden="true"></span>`}</li>`}
 
 function monthHTML(){
   const t=today(),m=P(mon+"-01"),start=add(ymd(m),-((m.getDay()+6)%7));
@@ -646,7 +673,7 @@ function calHTML(){
     if(d===t){const now=new Date(),nm=now.getHours()*60+now.getMinutes();if(nm>=H0*60&&nm<=H1*60)h+=`<div class="now" style="top:${(nm-H0*60)/60*HP}px"></div>`}
     h+=`</div>`}
   h+=`</div></div><div class="legend">${Object.values(CAT).map(([nm,c,f])=>`<span style="--c:${c};--f:${f}">${nm}</span>`).join("")}</div>
-   <p class="note">Toque num espaço vazio para criar. Toque num bloco para editar, marcar feito ou apagar.</p></div></div>`;
+   <p class="note">Toque num espaço vazio para criar. Toque num bloco para editar, mover, marcar feito ou apagar. Segure um bloco e arraste para outro dia ou horário.</p></div></div>`;
   return h}
 
 function semanaHTML(){
@@ -677,6 +704,78 @@ function listHTML(k){
   h+=`${k==="dublin"?`<p class="note">${S.moveDate?"Os prazos contam a partir da data do voo.":"Coloque a data do voo (botão no topo) e estes itens ganham prazo sozinhos."}</p>`:k==="cancelar"||k==="organizar"?`<p class="note">Prazos e regras mudam de cidade para cidade: confirme na prefeitura e no seu contrato.${S.moveDate?"":" Coloque a data do voo (botão no topo) para as tarefas ganharem prazo."}</p>`:""}</div><div class="lbase"></div></div>`;
   return h}
 
+/* ===== mover blocos: sugestões de dias com tempo livre ===== */
+const MVI='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="13" height="14" rx="2"/><path d="M3.5 10h13M7.5 3.5v4M12.5 3.5v4M14 15.5h7M18.5 13l2.5 2.5-2.5 2.5"/></svg>';
+const catOf=i=>({vender:"vender",cancelar:"cancelar",organizar:i.cat==="Saúde"?"saude":"organizar"}[i.list]||"pessoal");
+const hm=m=>pad(Math.floor(m/60))+":"+pad(m%60);
+function syncDone(e){if(e.item){const it=S.items.find(x=>x.id===e.item);if(it){it.done=e.done;it.doneAt=e.done?today():""}}}
+function freeDays(dur,skipDate,exId){
+  const t=today(),last=t<"2027-01-17"?"2027-01-16":add(t,60),c=[];
+  for(let k=1;k<=35;k++){const d=add(t,k);if(d>last)break;if(d===skipDate)continue;
+    const ev=occ(d).filter(e=>e.id!==exId),bs=ev.map(e=>[mins(e.s)-10,mins(e.e)+10]).sort((a,b)=>a[0]-b[0]);
+    const st=9*60,end=21*60+30;let cur=st,slot=null;
+    for(const[a,b]of bs){if(b<=cur)continue;if(a-cur>=dur){slot=cur;break}cur=Math.max(cur,b)}
+    if(slot===null&&end-cur>=dur)slot=cur;if(slot===null)continue;
+    slot=Math.ceil(slot/15)*15;if(slot+dur>end)continue;
+    const load=ev.filter(e=>!e.rep).reduce((a,e)=>a+mins(e.e)-mins(e.s),0);c.push({d,s:slot,load})}
+  const light=c.filter(x=>x.load<=90&&x!==c[0]),pick=c.length?[c[0],...light.slice(0,3)]:[];
+  for(const x of c)if(pick.length<4&&!pick.includes(x))pick.push(x);
+  return pick.sort((a,b)=>a.d<b.d?-1:1)}
+let mv=null;
+function openMove(o){mv=o;const e=o.ev,it=o.it;
+  const dur=e?mins(e.e)-mins(e.s):60,cur=e?(e.rep&&e.rep.length?o.d:e.date):(it.due||"");
+  mv.dur=dur;mv.cur=cur;
+  $("mvtit").textContent=it?"Mover ou agendar":"Mover para outro dia";
+  $("mvwhat").textContent=(e?e.t:it.t)+(cur?" · agora está em "+fmtD(cur):"")+(e?` (${e.s}–${e.e})`:" · bloco de 1 h");
+  const sg=freeDays(dur,cur,e?.id);
+  $("mvsug").innerHTML=sg.map(x=>{const lb=x.load===0?"dia livre":x.load<=90?"dia leve":`${+(x.load/60).toFixed(1)} h de tarefas`;
+    return`<button type="button" data-mvd="${x.d}" data-mvs="${hm(x.s)}"><b>${esc(P(x.d).toLocaleDateString("pt-BR",{weekday:"short",day:"numeric",month:"short"}).replace(/\./g,"").replace(/^./,c=>c.toUpperCase()))}</b><span>${hm(x.s)}–${hm(x.s+dur)}</span><small>${lb}</small></button>`}).join("")||`<p class="muted">Não achei horário livre nas próximas semanas.</p>`;
+  $("mvd").value=sg[0]?.d||add(today(),1);$("mvs").value=sg[0]?hm(sg[0].s):(e?e.s:"18:30");
+  $("mov").classList.add("on")}
+function doMove(d,s0){if(!mv||!d)return;const snapE=JSON.parse(JSON.stringify(S.events)),snapI=S.items.map(x=>({...x}));
+  const st=mins(s0||"18:30"),en=Math.min(st+mv.dur,23*60+59),s=hm(st),e2=hm(en);let e=mv.ev;
+  if(mv.it){const it=mv.it;e=S.events.find(x=>!x.rep&&!x.done&&(x.item===it.id||(x.t===it.t&&x.date>=today())));
+    if(e){e.item=it.id;e.date=d;e.s=s;e.e=e2}else S.events.push({id:uid(),t:it.t,cat:catOf(it),date:d,s,e:e2,rep:null,done:false,item:it.id});
+    it.due=d}
+  else if(e.rep&&e.rep.length){e.skip=[...new Set([...(e.skip||[]),mv.d])];S.events.push({id:uid(),t:e.t,cat:e.cat,date:d,s,e:e2,rep:null,done:false})}
+  else{e.date=d;e.s=s;e.e=e2;if(e.item){const it=S.items.find(x=>x.id===e.item);if(it)it.due=d}}
+  const nm=mv.it?mv.it.t:mv.ev.t;mv=null;closeOv();sel=d;mon=d.slice(0,7);persist();render();
+  toast("Movido para "+fmtD(d)+" "+s,()=>{S.events=snapE;S.items=snapI})}
+$("mvsug").onclick=e=>{const b=e.target.closest("[data-mvd]");if(b)doMove(b.dataset.mvd,b.dataset.mvs)};
+$("mvok").onclick=()=>doMove($("mvd").value,$("mvs").value);
+$("mvcan").onclick=()=>closeOv();
+
+/* ===== arrastar blocos no calendário (segure ~½ s e arraste) ===== */
+let dg=null,noClick=false;
+$("main").addEventListener("pointerdown",e=>{const b=e.target.closest(".ev");if(!b||e.button>0)return;
+  const x0=e.clientX,y0=e.clientY;
+  const st={b,x0,y0,id:b.dataset.ev,d:b.dataset.d,on:false,pid:e.pointerId};
+  st.timer=setTimeout(()=>{st.on=true;dg=st;b.classList.add("lift");
+    const r=b.getBoundingClientRect();st.gh=b.cloneNode(true);st.gh.className=b.className+" ghost";
+    Object.assign(st.gh.style,{position:"fixed",left:r.left+"px",top:r.top+"px",width:Math.min(r.width,170)+"px",height:Math.min(r.height,60)+"px",zIndex:40,pointerEvents:"none"});
+    st.dy=Math.min(y0-r.top,50);st.dx=Math.min(x0-r.left,160);document.body.appendChild(st.gh);
+    const wk=monday(sel),t=today();st.bar=document.createElement("div");st.bar.className="dropbar";
+    st.bar.innerHTML=`<b>Solte no dia</b><div>${[...Array(14)].map((_,i)=>{const d=add(wk,i);return`<span data-day="${d}" class="${d===st.d?"cur ":""}${d<t?"past":""}">${WD[P(d).getDay()]}<i>${P(d).getDate()}</i></span>`}).join("")}</div>`;
+    document.body.appendChild(st.bar);navigator.vibrate?.(15)},450);
+  const mv0=ev=>{if(!st.on&&Math.hypot(ev.clientX-x0,ev.clientY-y0)>8){clearTimeout(st.timer);cleanup()}
+    if(st.on){st.gh.style.left=ev.clientX-st.dx+"px";st.gh.style.top=ev.clientY-st.dy+"px";
+      document.querySelectorAll(".drop").forEach(x=>x.classList.remove("drop"));st.gh.style.display="none";
+      const u=document.elementFromPoint(ev.clientX,ev.clientY);st.gh.style.display="";const t=u?.closest("[data-col],[data-day]");if(t&&!t.classList.contains("past"))t.classList.add("drop")}};
+  const up=ev=>{clearTimeout(st.timer);if(st.on){noClick=true;setTimeout(()=>noClick=false,50);st.gh.style.display="none";
+      const u=document.elementFromPoint(ev.clientX,ev.clientY);finishDrag(st,u,ev.clientY)}cleanup()};
+  const cleanup=()=>{removeEventListener("pointermove",mv0);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);
+    st.gh?.remove();st.bar?.remove();b.classList.remove("lift");document.querySelectorAll(".drop").forEach(x=>x.classList.remove("drop"));dg=null};
+  addEventListener("pointermove",mv0);addEventListener("pointerup",up);addEventListener("pointercancel",up)});
+document.addEventListener("touchmove",e=>{if(dg&&dg.on)e.preventDefault()},{passive:false});
+document.addEventListener("contextmenu",e=>{if(e.target.closest(".ev"))e.preventDefault()});
+function finishDrag(st,u,cy){const e=S.events.find(x=>x.id===st.id);if(!e||!u)return;
+  const col=u.closest("[data-col]"),day=u.closest("[data-day]");let d,s0;
+  if(col){d=col.dataset.col;const r=col.getBoundingClientRect(),top=cy-st.dy+(st.b.offsetHeight?0:0)-r.top;
+    s0=hm(Math.max(H0*60,Math.min(H1*60-15,Math.round((top/HP*60+H0*60)/15)*15)))}
+  else if(day){if(day.classList.contains("past"))return;d=day.dataset.day;s0=e.s}else return;
+  if(d===st.d&&s0===e.s)return;
+  mv={ev:e,d:st.d,dur:mins(e.e)-mins(e.s)};doMove(d,s0)}
+
 /* aba Tudo: todas as tarefas e compromissos únicos, por data, para marcar ✓ */
 const tudoN=()=>{const t=today();return S.items.filter(i=>!i.done&&i.due&&i.due<=t).length+S.events.filter(e=>!e.rep&&!e.done&&e.date<=t&&e.cat!=="aula").length};
 function tudoHTML(){
@@ -686,7 +785,7 @@ function tudoHTML(){
   const okF=x=>f==="todas"||(f==="pend"?!dn(x):dn(x));
   const B=[["Atrasadas",x=>x.d&&x.d<t&&!dn(x)],["Hoje",x=>x.d===t],["Amanhã",x=>x.d===add(t,1)],["Esta semana",x=>x.d>add(t,1)&&x.d<=wkEnd],["Próxima semana",x=>x.d>wkEnd&&x.d<=nxEnd],["Mais para frente",x=>x.d>nxEnd],["Feitas antes",x=>x.d&&x.d<t&&dn(x)],["Sem data",x=>!x.d]];
   const row=x=>{if(x.k==="i")return rowHTML(x.o,true);const e=x.o,c=CAT[e.cat]||CAT.pessoal;
-    return`<li class="${e.done?"done":""}"><button class="ck" data-evck="${esc(e.id)}" aria-label="${e.done?"Desmarcar":"Concluir"}"></button><span class="tt">${esc(e.t)}<small>${esc(c[0])} · ${esc(fmtD(e.date))} ${esc(e.s)}</small></span><button class="x" data-evdel="${esc(e.id)}" aria-label="Apagar">×</button></li>`};
+    return`<li class="${e.done?"done":""}"><button class="ck" data-evck="${esc(e.id)}" aria-label="${e.done?"Desmarcar":"Concluir"}"></button><span class="tt">${esc(e.t)}<small>${esc(c[0])} · ${esc(fmtD(e.date))} ${esc(e.s)}</small></span><button class="sm" data-evmv="${esc(e.id)}" aria-label="Mover" title="Mover para outro dia">${MVI}</button><button class="x" data-evdel="${esc(e.id)}" aria-label="Apagar">×</button></li>`};
   let h=`<div class="lp"><section class="art l"><h1>Tudo</h1></section><div class="lbody"><div class="lsub">tudo o que você tem que fazer, por data</div>
    <div class="fl"><div class="chips" role="group" aria-label="Filtro">${[["todas","Todas",cnt[0]],["pend","Pendentes",cnt[1]],["feitas","Concluídas",cnt[2]]].map(([v,n,c])=>`<button data-f="${v}" aria-pressed="${v===f}">${n}<em>${c}</em></button>`).join("")}</div></div>`;
   let any=false;
@@ -722,12 +821,12 @@ function openEv(e,d,pre){edId=e?e.id:null;edDate=d;
   $("et").value=e?e.t:(pre?.t||"");edCat=e?e.cat:(pre?.cat||"pessoal");if(!CAT[edCat])edCat="pessoal";
   $("edate").value=e?(e.rep&&e.rep.length?d:e.date):d;$("es").value=e?e.s:(pre?.s||"15:30");$("ee").value=e?e.e:(pre?.e||"16:30");
   edRep=e&&e.rep?[...e.rep]:[];
-  $("edel").hidden=!e;$("eskip").hidden=!(e&&e.rep&&e.rep.length);$("edone").hidden=!(e&&!(e.rep&&e.rep.length));
+  $("edel").hidden=!e;$("emov").hidden=!e;$("eskip").hidden=!(e&&e.rep&&e.rep.length);$("edone").hidden=!(e&&!(e.rep&&e.rep.length));
   if(e&&!e.rep)$("edone").textContent=e.done?"Desmarcar":"Feito ✓";
   paint();$("ov").classList.add("on");setTimeout(()=>$("et").focus(),30)}
 function paint(){$("ecats").innerHTML=Object.entries(CAT).map(([k,[n,c,f]])=>`<button type="button" data-ec="${k}" style="--c:${c};--f:${f}" aria-pressed="${k===edCat}">${n}</button>`).join("");
   $("ewd").innerHTML=[1,2,3,4,5,6,0].map(w=>`<button type="button" data-w="${w}" aria-pressed="${edRep.includes(w)}">${WD[w]}</button>`).join("")}
-const closeOv=()=>{$("ov").classList.remove("on");$("dov").classList.remove("on")};
+const closeOv=()=>{for(const o of ["ov","dov","mov"])$(o).classList.remove("on")};
 $("ecats").onclick=e=>{const b=e.target.closest("[data-ec]");if(b){edCat=b.dataset.ec;paint()}};
 $("ewd").onclick=e=>{const b=e.target.closest("[data-w]");if(!b)return;const w=+b.dataset.w;edRep=edRep.includes(w)?edRep.filter(x=>x!==w):[...edRep,w];paint()};
 $("ef").onsubmit=e=>{e.preventDefault();const s=$("es").value,en=$("ee").value;if(mins(en)<=mins(s)){toast("O fim precisa ser depois do começo.");return}
@@ -737,9 +836,10 @@ $("ef").onsubmit=e=>{e.preventDefault();const s=$("es").value,en=$("ee").value;i
   sel=$("edate").value;mon=sel.slice(0,7);tab="semana";saveUI();persist();closeOv();render()};
 $("edel").onclick=()=>{const snap=JSON.parse(JSON.stringify(S.events));S.events=S.events.filter(x=>x.id!==edId);persist();closeOv();render();toast("Apagado",()=>{S.events=snap})};
 $("eskip").onclick=()=>{const ex=S.events.find(x=>x.id===edId);ex.skip=[...(ex.skip||[]),edDate];persist();closeOv();render();toast("Pulado só neste dia",()=>{ex.skip=ex.skip.filter(x=>x!==edDate)})};
-$("edone").onclick=()=>{const ex=S.events.find(x=>x.id===edId);ex.done=!ex.done;persist();closeOv();render()};
+$("edone").onclick=()=>{const ex=S.events.find(x=>x.id===edId);ex.done=!ex.done;syncDone(ex);persist();closeOv();render()};
+$("emov").onclick=()=>{const ex=S.events.find(x=>x.id===edId);closeOv();openMove({ev:ex,d:edDate})};
 $("ecan").onclick=closeOv;
-for(const o of ["ov","dov"])$(o).onclick=e=>{if(e.target.id===o)closeOv()};
+for(const o of ["ov","dov","mov"])$(o).onclick=e=>{if(e.target.id===o)closeOv()};
 addEventListener("keydown",e=>{if(e.key==="Escape")closeOv()});
 
 $("dchip").onclick=()=>{$("dd").value=S.moveDate||"";$("dov").classList.add("on")};
@@ -756,12 +856,12 @@ $("new").onclick=()=>openEv(null,sel);
 $("main").addEventListener("click",e=>{
   const q=s=>e.target.closest(s),day=q("[data-day]"),ev=q("[data-ev]"),ck=q("[data-ck]"),sch=q("[data-sch]"),del=q("[data-del]"),g=q("[data-g]"),m=q("[data-m]"),id=e.target.id;
   if(day){const fromMini=!!day.closest(".mini");sel=day.dataset.day;mon=sel.slice(0,7);render();if(fromMini)document.querySelector(".cg .cal-p")?.scrollIntoView({behavior:"smooth",block:"start"});return}
-  if(ev){openEv(S.events.find(x=>x.id===ev.dataset.ev),ev.dataset.d);return}
+  if(ev){if(noClick)return;openEv(S.events.find(x=>x.id===ev.dataset.ev),ev.dataset.d);return}
   const edl=q("[data-evdel]");if(edl){const snap=JSON.parse(JSON.stringify(S.events)),x=S.events.find(y=>y.id===edl.dataset.evdel);S.events=S.events.filter(y=>y!==x);persist();render();toast("Apagado: "+x.t,()=>{S.events=snap});return}
-  const eck=q("[data-evck]");if(eck){const x=S.events.find(y=>y.id===eck.dataset.evck);x.done=!x.done;persist();render();return}
-  if(ck){const i=S.items.find(x=>x.id===ck.dataset.ck);i.done=!i.done;i.doneAt=i.done?today():"";persist();render();return}
-  if(sch){const i=S.items.find(x=>x.id===sch.dataset.sch);const c={vender:"vender",cancelar:"cancelar",organizar:i.cat==="Saúde"?"saude":"organizar"}[i.list]||"pessoal";
-    openEv(null,i.due&&i.due>=today()?i.due:sel,{t:i.t,cat:c});return}
+  const eck=q("[data-evck]");if(eck){const x=S.events.find(y=>y.id===eck.dataset.evck);x.done=!x.done;syncDone(x);persist();render();return}
+  const emv=q("[data-evmv]");if(emv){const x=S.events.find(y=>y.id===emv.dataset.evmv);openMove({ev:x,d:x.date});return}
+  if(ck){const i=S.items.find(x=>x.id===ck.dataset.ck);i.done=!i.done;i.doneAt=i.done?today():"";for(const e of S.events)if(e.item===i.id&&!e.rep)e.done=i.done;persist();render();return}
+  if(sch){openMove({it:S.items.find(x=>x.id===sch.dataset.sch)});return}
   if(del){const snap=S.items.map(x=>({...x}));const i=S.items.find(x=>x.id===del.dataset.del);S.items=S.items.filter(x=>x!==i);persist();render();toast("Apagado: "+i.t,()=>{S.items=snap});return}
   if(g){const k=g.dataset.g;shut[k]=!g.closest(".gcard").classList.contains("closed");render();return}
   const fb=q("[data-f]");if(fb){stF[tab]=fb.dataset.f;render();return}
