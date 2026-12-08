@@ -899,7 +899,7 @@ render();
     const id=await user.id();ref=db.collection("data/users/"+id).doc("estado");
     const snap=await ref.get();clearTimeout(fail);
     const d=snap&&(typeof snap.data==="function"?snap.data():snap.exists===false?null:(snap.value??snap));
-    if(d&&Array.isArray(d.items)){S={moveDate:d.moveDate||"",items:d.items,events:d.events||[],plan:d.plan||0};try{localStorage.setItem("mudanca-state",JSON.stringify(S))}catch(e){}}
+    if(d&&Array.isArray(d.items)){const c=JSON.parse(JSON.stringify(d));S={moveDate:c.moveDate||"",items:c.items,events:c.events||[],plan:c.plan||0};try{localStorage.setItem("mudanca-state",JSON.stringify(S))}catch(e){}}
     plan();dirty=true;flush();render();
   }catch(e){clearTimeout(fail);plan();render();$("sync").textContent="guardado neste aparelho"}
 })();
