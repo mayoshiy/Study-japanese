@@ -532,7 +532,7 @@ function planV5(){
 /* v6: férias da escola, sexta com psicóloga e canto, rotina da casa */
 function plan(){
   planV5();
-  if(S.plan>=6){planV7();planV8();planV9();planV10();planV11();planV12();return planV13()}
+  if(S.plan>=6){planV7();planV8();planV9();planV10();planV11();planV12();planV13();return planV14()}
   const t=today(),br=[];
   for(let d="2026-12-23";d<="2027-01-11";d=add(d,1)){const w=P(d).getDay();if(w>=1&&w<=5)br.push(d)}
   for(const e of S.events)if(e.cat==="aula"&&e.rep&&e.rep.length)e.skip=[...new Set([...(e.skip||[]),...br])];
@@ -618,6 +618,13 @@ function planV13(){
     S.events.push({id:uid(),t:tt,cat:"aula",date:d,s:s0,e:e0,rep:null,done:false});
   const T="Apresentação pronta (roteiro, fotos e ensaio)";
   if(!S.items.some(i=>i.t===T))S.items.push({id:uid(),t:T,list:"organizar",cat:"A definir",due:"2026-12-12",note:"Domingo 13/12 fica livre. Apresentação na segunda 14/12.",price:"",done:false,created:Date.now()});
+  planV14();persist();
+}
+/* v14: lembrete de quarta 9/12 */
+function planV14(){
+  if(S.plan>=14)return;S.plan=14;
+  const T="⏰ Responder o menino da escola";
+  if(today()<="2026-12-09"&&!S.events.some(e=>e.t===T))S.events.push({id:uid(),t:T,cat:"pessoal",date:"2026-12-09",s:"16:30",e:"16:45",rep:null,done:false});
   persist();
 }
 const occ=d=>S.events.filter(e=>e.rep&&e.rep.length?(e.rep.includes(P(d).getDay())&&d>=e.date&&(!e.until||d<=e.until)&&!(e.skip||[]).includes(d)):e.date===d).sort((a,b)=>mins(a.s)-mins(b.s));
